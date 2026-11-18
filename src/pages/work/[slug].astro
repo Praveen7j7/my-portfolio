@@ -1,0 +1,144 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Shot from '../../components/Shot.astro';
+import Flow from '../../components/Flow.astro';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: all[(i + 1) % all.length] },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+  next: CollectionEntry<'work'>;
+}
+const { entry, next } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const phone = d.cover?.kind === 'phone';
+---
+<Base title={d.title} description={d.summary}>
+  <article>
+    <header class="wrap pb-12 pt-10 md:pt-14">
+      <a href="/#work" class="group inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
+        <Icon name="arrow-left" size={16} class="transition-transform duration-500 ease-out-expo group-hover:-translate-x-1" /> All work
+      </a>
+      <div class="mt-10 grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <p class="rise text-sm text-faint" style="--i:0">{d.context}, {d.year}</p>
+          <h1 class="rise mt-3 text-[2.5rem] font-semibold leading-[1.03] tracking-[-0.035em] text-balance md:text-6xl" style="--i:1">{d.title}</h1>
+          <p class="rise mt-5 max-w-[52ch] text-xl leading-relaxed text-muted" style="--i:2">{d.tagline}</p>
+          <div class="rise mt-8 flex flex-wrap gap-3" style="--i:3">
+            {d.links.map((l, i) => (
+              <a href={l.href} target="_blank" rel="noopener" class:list={['btn', i === 0 ? 'btn-primary' : 'btn-ghost']}>
+                {l.label} <Icon name="arrow-up-right" size={16} />
+              </a>
+            ))}
+          </div>
+        </div>
+        <dl class="rise grid content-end gap-5 text-sm lg:col-span-4" style="--i:3">
+          <div>
+            <dt class="text-faint">Role</dt>
+            <dd class="mt-1 leading-relaxed">{d.role}</dd>
+          </div>
+          <div>
+            <dt class="text-faint">Stack</dt>
+            <dd class="mt-2 flex flex-wrap gap-1.5">{d.stack.map((s) => <span class="chip">{s}</span>)}</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    {d.cover && (
+      <div class:list={['wrap', phone && 'flex justify-center gap-4 sm:gap-6']}>
+        {phone ? (
+          <>
+            {d.gallery?.[0] && (
+              <figure class="mt-12 hidden w-[24%] max-w-[260px] overflow-hidden rounded-[28px] border border-line bg-surface p-1.5 shadow-(--shadow) sm:block">
+                <Image src={d.gallery[0].src} alt={d.gallery[0].alt} widths={[320, 480, 720]} sizes="260px" class="rounded-[22px]" />
+              </figure>
+            )}
+            <div class="w-[62%] max-w-[300px] sm:w-[28%]">
+              <Shot light={d.cover.light} dark={d.cover.dark} alt={d.cover.alt} kind="phone" sizes="(min-width: 640px) 300px, 62vw" eager name={`cover-${entry.id}`} />
+            </div>
+            {d.gallery?.[1] && (
+              <figure class="mt-12 hidden w-[24%] max-w-[260px] overflow-hidden rounded-[28px] border border-line bg-surface p-1.5 shadow-(--shadow) sm:block">
+                <Image src={d.gallery[1].src} alt={d.gallery[1].alt} widths={[320, 480, 720]} sizes="260px" class="rounded-[22px]" />
+              </figure>
+            )}
+          </>
+        ) : (
+          <Shot light={d.cover.light} dark={d.cover.dark} alt={d.cover.alt} sizes="(min-width: 1240px) 1176px, 100vw" eager name={`cover-${entry.id}`} />
+        )}
+      </div>
+    )}
+
+    {!d.cover && d.flow && (
+      <div class="wrap">
+        <div class="grid gap-8 rounded-(--radius) border border-line bg-bg-2/70 p-6 sm:p-10 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <h2 class="text-sm font-medium text-faint">The journey</h2>
+            <p class="mt-2 text-2xl font-semibold leading-snug tracking-[-0.02em]">One request across the platform, with no manual step.</p>
+          </div>
+          <div class="lg:col-span-8"><Flow steps={d.flow} /></div>
+        </div>
+      </div>
+    )}
+
+    <section aria-label="Results" class="wrap mt-16">
+      <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-(--radius) border border-line bg-line md:grid-cols-4">
+        {d.metrics.map((m, i) => (
+          <div data-reveal style={`--i:${i}`} class="bg-surface p-5 sm:p-6">
+            <dt class="sr-only">{m.label}</dt>
+            <dd class="font-mono text-2xl font-medium tracking-tight sm:text-3xl">{m.value}</dd>
+            <dd class="mt-1.5 text-sm leading-snug text-muted">{m.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <div class="wrap grid gap-12 pb-24 pt-4 lg:grid-cols-12 lg:gap-10">
+      <div class="prose-case lg:col-span-7">
+        <p class="mt-14 text-lg leading-relaxed text-ink">{d.summary}</p>
+        <Content />
+      </div>
+      {d.architecture && (
+        <aside class="lg:col-span-4 lg:col-start-9" aria-labelledby="arch-h">
+          <div class="lg:sticky lg:top-28 lg:mt-14">
+            <h2 id="arch-h" class="text-sm font-medium text-faint">Architecture</h2>
+            <ol class="mt-4 grid">
+              {d.architecture.map((a, i) => (
+                <li data-reveal style={`--i:${i}`} class="relative pb-6 pl-8 last:pb-0">
+                  {i < d.architecture!.length - 1 && <span class="absolute bottom-0 left-[7px] top-5 w-px bg-line-strong" aria-hidden="true" />}
+                  <span class:list={['absolute left-0 top-1.5 grid size-[15px] place-items-center rounded-full border', i === 0 ? 'border-accent bg-accent' : 'border-line-strong bg-surface']} aria-hidden="true" />
+                  <div class="rounded-[12px] border border-line bg-surface p-4">
+                    <h3 class="text-sm font-semibold">{a.name}</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-muted">{a.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </aside>
+      )}
+    </div>
+
+    <nav class="border-t border-line" aria-label="Next case study">
+      <a href={`/work/${next.id}/`} class="wrap group flex flex-col gap-2 py-14 md:flex-row md:items-end md:justify-between md:py-20">
+        <div>
+          <p class="text-sm text-faint">Next case study</p>
+          <p class="mt-2 text-3xl font-semibold tracking-[-0.025em] md:text-5xl">{next.data.title}</p>
+        </div>
+        <span class="inline-flex items-center gap-2 text-accent-text">
+          Read it <Icon name="arrow-right" size={20} class="transition-transform duration-500 ease-out-expo group-hover:translate-x-1.5" />
+        </span>
+      </a>
+    </nav>
+  </article>
+</Base>

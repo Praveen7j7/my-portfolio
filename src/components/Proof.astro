@@ -1,0 +1,20 @@
+---
+// Numbers taken from the projects themselves (see the case studies for where each comes from).
+const stats = [
+  { value: '3', label: 'companies, from telephony APIs to e‑commerce' },
+  { value: '7', label: 'services changed in step for one shipped feature' },
+  { value: '1,809', label: 'browser checks guarding one app' },
+  { value: 'Top 5%', label: 'global rank in a LeetCode weekly contest' },
+];
+---
+<section aria-label="At a glance" class="border-y border-line bg-bg-2/60">
+  <dl class="wrap grid grid-cols-2 gap-y-8 py-10 md:grid-cols-4">
+    {stats.map((s, i) => (
+      <div data-reveal style={`--i:${i}`} class:list={['px-1 md:px-6', i > 0 && 'md:border-l md:border-line']}>
+        <dt class="sr-only">{s.label}</dt>
+        <dd class="font-mono text-3xl font-medium tracking-tight md:text-4xl">{s.value}</dd>
+        <dd class="mt-1.5 text-sm text-pretty text-muted">{s.label}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

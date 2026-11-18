@@ -1,0 +1,52 @@
+---
+// Working principles, each tied to where it shows up in real work.
+const principles = [
+  {
+    title: 'Design to the real constraint',
+    body: 'Budgets are part of the design, not an afterthought. I write down the CPU, write and payload limits first, then shape queries and screens to fit them.',
+    proof: 'Sadhana Record serves 2,000 to 5,000 members inside Cloudflare’s free tier.',
+  },
+  {
+    title: 'Make the server the authority',
+    body: 'Access rules live in one place on the server and are derived on every call. Screens only show what the server already allowed.',
+    proof: 'Six roles from one login, with ownership guards on every write action.',
+  },
+  {
+    title: 'Tests that create what they check',
+    body: 'A check that passes when its subject is missing proves nothing. Each test seeds its own data, asserts it is there, and must fail without the fix.',
+    proof: '1,809 browser checks at 11 widths, plus a load test on an isolated database.',
+  },
+  {
+    title: 'Say how sure you are',
+    body: 'Documentation cites its evidence and labels what was inferred. Decisions get a short record with the trade-off, so the next engineer knows why.',
+    proof: 'Every claim in the Dentalkart KB points to a file and line.',
+  },
+  {
+    title: 'Fast on the phones people actually own',
+    body: 'Most users are on budget Android phones and patchy data. I set a JavaScript budget, drop web fonts where they cost too much, and test the low tier.',
+    proof: 'A 60 KB startup budget that fails the build when it is exceeded.',
+  },
+];
+---
+<section id="approach" class="cv scroll-mt-20 border-t border-line" aria-labelledby="approach-h">
+  <div class="wrap grid gap-12 py-24 md:py-32 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-4">
+      <div class="lg:sticky lg:top-28">
+        <h2 id="approach-h" data-reveal class="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-5xl">How I work</h2>
+        <p data-reveal style="--i:1" class="mt-4 max-w-[34ch] text-lg text-muted">Five habits that show up in every project, and where to see them.</p>
+      </div>
+    </div>
+    <ol class="grid gap-4 lg:col-span-8">
+      {principles.map((p, i) => (
+        <li data-reveal style={`--i:${i % 3}`} class="grid gap-4 rounded-(--radius) border border-line bg-surface p-6 sm:grid-cols-[3rem_1fr] sm:p-8">
+          <span class="font-mono text-sm text-faint" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="text-xl font-semibold tracking-[-0.015em]">{p.title}</h3>
+            <p class="mt-2 max-w-[60ch] leading-relaxed text-muted">{p.body}</p>
+            <p class="mt-4 border-l-2 border-accent pl-3 text-sm text-ink">{p.proof}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

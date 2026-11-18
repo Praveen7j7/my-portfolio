@@ -1,0 +1,259 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+/*
+  Design tokens. One accent (signal lime), cool neutrals, both themes.
+  Shape rule: surfaces 16px (--radius), inputs 10px, interactive controls are full pills.
+  Z scale: nav 40, palette 60, grain 70.
+*/
+:root {
+  color-scheme: light;
+  --bg: #f4f5f6;
+  --bg-2: #eceef0;
+  --surface: #ffffff;
+  --surface-2: #f7f8f9;
+  --line: rgb(16 18 20 / 0.09);
+  --line-strong: rgb(16 18 20 / 0.16);
+  --text: #121416;
+  --muted: #4c5258;
+  --faint: #737980;
+  --accent: #c4ef4a;
+  --accent-ink: #121416;
+  --accent-text: #3d5f0c;
+  --shadow: 0 1px 2px rgb(30 40 50 / 0.06), 0 12px 40px -12px rgb(30 40 50 / 0.18);
+  --radius: 16px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0c0d;
+  --bg-2: #101113;
+  --surface: #15171a;
+  --surface-2: #1b1d20;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.15);
+  --text: #ecedeb;
+  --muted: #a3a6aa;
+  --faint: #7d8187;
+  --accent: #c4ef4a;
+  --accent-ink: #0b0c0d;
+  --accent-text: #c4ef4a;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 18px 50px -16px rgb(0 0 0 / 0.7);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0b0c0d;
+    --bg-2: #101113;
+    --surface: #15171a;
+    --surface-2: #1b1d20;
+    --line: rgb(255 255 255 / 0.08);
+    --line-strong: rgb(255 255 255 / 0.15);
+    --text: #ecedeb;
+    --muted: #a3a6aa;
+    --faint: #7d8187;
+    --accent-text: #c4ef4a;
+    --accent-ink: #0b0c0d;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 18px 50px -16px rgb(0 0 0 / 0.7);
+  }
+}
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, monospace;
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 88px;
+  }
+  body {
+    background: var(--bg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 768px) {
+    .wrap { padding-inline: 32px; }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 44px;
+    padding-inline: 1.15rem;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    transition: transform 0.2s var(--ease-out-expo), background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .btn:active { transform: translateY(1px) scale(0.98); }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-primary:hover { filter: brightness(1.05); }
+  .btn-ghost {
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+  }
+  .btn-ghost:hover { background: var(--surface); }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding-inline: 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .link-u {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s var(--ease-out-expo);
+  }
+  .link-u:hover { background-size: 100% 1px; }
+
+  /* Pointer-tracked edge light for project cards (feedback for hover, no layout work). */
+  .spot {
+    position: relative;
+    isolation: isolate;
+  }
+  .spot::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--accent) 70%, transparent), transparent 45%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .spot:hover::before { opacity: 1; }
+
+  .prose-case h2 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    margin-top: 3.5rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+  .prose-case p, .prose-case li {
+    color: var(--muted);
+    line-height: 1.75;
+    font-size: 1.05rem;
+  }
+  .prose-case p { margin-bottom: 1.1rem; max-width: 68ch; }
+  .prose-case strong { color: var(--text); font-weight: 600; }
+  .prose-case ul { display: grid; gap: 0.75rem; margin-bottom: 1.25rem; max-width: 68ch; }
+  .prose-case li { padding-left: 1.25rem; position: relative; }
+  .prose-case li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.8em;
+    width: 8px;
+    height: 1px;
+    background: var(--accent-text);
+  }
+}
+
+/* Entrance and scroll reveal. Off entirely when the visitor prefers reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.9s var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 80ms + 60ms);
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  [data-reveal].in { opacity: 1; transform: none; }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 0.35s; }
+}
+
+/* Sections below the fold skip rendering work until they come near the viewport. */
+.cv { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* Film grain on a fixed layer only, never on scrolling content. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Screenshot pair: shows the light or dark capture to match the theme.
+   Unlayered on purpose so no utility class can override it. */
+.shot-light { display: block; }
+.shot-dark { display: none; }
+:root[data-theme='dark'] .shot-light { display: none; }
+:root[data-theme='dark'] .shot-dark { display: block; }

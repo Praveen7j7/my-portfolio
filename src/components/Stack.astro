@@ -1,0 +1,60 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import Icon from './Icon.astro';
+import { skillGroups } from '../data/skills';
+
+const hasBrand = (slug?: string) =>
+  !!slug && existsSync(join(process.cwd(), 'node_modules/simple-icons/icons', `${slug}.svg`));
+const all = skillGroups.flatMap((g) => g.skills);
+const first = all[0].key;
+---
+<section id="skills" class="cv scroll-mt-20 border-t border-line bg-bg-2/60" aria-labelledby="stack-h" data-skills>
+  <div class="wrap py-24 md:py-28">
+    <h2 id="stack-h" data-reveal class="text-3xl font-semibold tracking-[-0.025em] md:text-4xl">Skills, with receipts</h2>
+    <p data-reveal style="--i:1" class="mt-3 max-w-[56ch] text-lg text-muted">Pick a skill to see where I have used it in shipped work.</p>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-12">
+      <div class="order-2 grid gap-8 sm:grid-cols-2 lg:order-1 lg:col-span-7">
+        {skillGroups.map((g, gi) => (
+          <div data-reveal style={`--i:${gi % 2}`}>
+            <h3 class="border-b border-line pb-3 text-sm font-medium text-faint">{g.name}</h3>
+            <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label={`${g.name} skills`}>
+              {g.skills.map((s) => (
+                <button
+                  type="button"
+                  data-skill={s.key}
+                  aria-pressed={s.key === first ? 'true' : 'false'}
+                  aria-controls="skill-panel"
+                  class="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-sm text-ink transition-[background-color,border-color,color,transform] duration-200 hover:border-line-strong active:scale-[0.97] aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg"
+                >
+                  {hasBrand(s.icon) && <Icon name={s.icon!} brand size={14} class="opacity-80" />}
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="order-1 lg:order-2 lg:col-span-5">
+        <div id="skill-panel" class="rounded-(--radius) border border-line bg-surface p-6 shadow-(--shadow) sm:p-8 lg:sticky lg:top-28" aria-live="polite" data-skill-panel>
+          {all.map((s) => (
+            <div data-panel={s.key} hidden={s.key !== first}>
+              <p class="text-sm text-faint">Where I have used it</p>
+              <p class="mt-1 text-2xl font-semibold tracking-[-0.02em]">{s.label}</p>
+              <ul class="mt-6 grid gap-5">
+                {s.uses.map((u) => (
+                  <li class="grid gap-1 border-l-2 border-accent pl-4">
+                    <span class="text-sm font-medium text-ink">{u.where}</span>
+                    <span class="text-sm leading-relaxed text-muted">{u.what}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

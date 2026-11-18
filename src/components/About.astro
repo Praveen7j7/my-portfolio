@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/photos/portrait.jpg';
+import office from '../assets/photos/exotel-office.jpg';
+import { profile, education } from '../data/profile';
+
+const facts = [
+  { k: 'Now', v: 'Software Engineer, Dentalkart' },
+  { k: 'Before', v: 'Integration and Customization Engineer, Exotel' },
+  { k: 'Studied', v: `B.Tech CSE, NSUT, ${education.when.replace(' to ', '-')}` },
+  { k: 'Based in', v: profile.location },
+];
+---
+<section id="about" class="cv wrap scroll-mt-20 py-24 md:py-32" aria-labelledby="about-h">
+  <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
+    <!-- Portrait with an offset accent frame. -->
+    <div data-reveal class="relative mx-auto w-full max-w-[420px] lg:col-span-5 lg:max-w-none">
+      <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-(--radius) border border-accent-text/50" aria-hidden="true"></div>
+      <figure class="group relative overflow-hidden rounded-(--radius) border border-line bg-surface shadow-(--shadow)">
+        <Image
+          src={portrait}
+          alt={`${profile.name}, portrait`}
+          widths={[360, 540, 720, 1024]}
+          sizes="(min-width: 1024px) 460px, (min-width: 480px) 420px, 100vw"
+          class="aspect-square w-full object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.03]"
+        />
+      </figure>
+    </div>
+
+    <div class="lg:col-span-7">
+      <h2 id="about-h" data-reveal class="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-5xl">Hi, I'm Praveen.</h2>
+      <div data-reveal style="--i:1" class="mt-6 grid max-w-[60ch] gap-4 text-lg leading-relaxed text-muted">
+        <p>
+          I'm a software engineer in New Delhi. I enjoy work where the product has to fit real limits: a free
+          cloud plan, a budget phone, a payment gateway that answers late.
+        </p>
+        <p>
+          At Dentalkart I work on the backend of a live e&#8209;commerce platform. Before that I spent nine months at
+          Exotel wiring SMS, voice and IVR into the systems of enterprise clients. Outside work I build and run apps
+          for a youth organisation, which is where most of my Cloudflare work comes from.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2">
+        <dl data-reveal style="--i:2" class="grid content-start gap-4 rounded-(--radius) border border-line bg-surface p-6">
+          {facts.map((f) => (
+            <div>
+              <dt class="text-sm text-faint">{f.k}</dt>
+              <dd class="mt-0.5 font-medium leading-snug">{f.v}</dd>
+            </div>
+          ))}
+        </dl>
+        <figure data-reveal style="--i:3" class="group overflow-hidden rounded-(--radius) border border-line bg-surface">
+          <div class="overflow-hidden">
+            <Image
+              src={office}
+              alt="Praveen at the Exotel office reception"
+              widths={[360, 540, 720]}
+              sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 100vw"
+              class="aspect-[4/3] w-full object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.04]"
+            />
+          </div>
+          <figcaption class="px-5 py-4 text-sm text-muted">At Exotel, where I integrated SMS, voice and IVR for enterprise clients.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

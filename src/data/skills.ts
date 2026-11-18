@@ -1,0 +1,108 @@
+// Every skill is backed by where it was used. `icon` is a Simple Icons slug.
+export type Use = { where: string; what: string };
+export type Skill = { key: string; label: string; icon?: string; uses: Use[] };
+export type Group = { name: string; skills: Skill[] };
+
+export const skillGroups: Group[] = [
+  {
+    name: 'Backend',
+    skills: [
+      { key: 'nestjs', label: 'NestJS', icon: 'nestjs', uses: [
+        { where: 'Dentalkart', what: 'Return, order, cart, order-tracking and notification services.' },
+        { where: 'Dentalkart', what: 'Automated replacement and repair orders across five of them in one release.' },
+      ] },
+      { key: 'node', label: 'Node.js', icon: 'nodedotjs', uses: [
+        { where: 'Sadhana Record', what: 'The API and scheduled jobs on Cloudflare Workers.' },
+        { where: 'IYF Ops', what: 'A Fastify API for 15 departments with a repository layer over Google Sheets.' },
+        { where: 'Handbook', what: 'The static site build, cross-reference linker and checks.' },
+      ] },
+      { key: 'ts', label: 'TypeScript', icon: 'typescript', uses: [
+        { where: 'Dentalkart', what: 'Every backend service, and KB extractors built on the TypeScript compiler API.' },
+        { where: 'IYF Ops', what: 'Pure domain rules, services and routes, fully typed.' },
+      ] },
+      { key: 'apis', label: 'REST APIs and webhooks', uses: [
+        { where: 'Exotel', what: 'SMS, voice and OTP APIs integrated into client apps and CRMs, with webhook events.' },
+        { where: 'Dentalkart', what: 'Refund status driven by the payment gateway’s webhook.' },
+      ] },
+      { key: 'sql', label: 'SQL and data modelling', icon: 'mysql', uses: [
+        { where: 'Dentalkart', what: 'MySQL schemas per service; new tables added alongside, behind switches.' },
+        { where: 'Sadhana Record', what: 'D1 (SQLite) system of record with 77 migrations and audited query plans.' },
+        { where: 'ShrinkURL', what: 'PostgreSQL through Drizzle ORM.' },
+      ] },
+      { key: 'php', label: 'PHP', icon: 'php', uses: [
+        { where: 'Exotel', what: 'CRM integrations and dashboards built to each client’s requirements.' },
+      ] },
+      { key: 'mongo', label: 'MongoDB', icon: 'mongodb', uses: [
+        { where: 'Voice-enabled e‑commerce', what: 'Products, carts, orders and an admin portal on Express and MongoDB.' },
+      ] },
+    ],
+  },
+  {
+    name: 'Frontend',
+    skills: [
+      { key: 'react', label: 'React and Next.js', icon: 'react', uses: [
+        { where: 'Dentalkart', what: 'Storefront return and tracking pages, admin redispatch and refund screens.' },
+        { where: 'Exotel', what: 'Client dashboards in React.' },
+        { where: 'Projects', what: 'Voice-enabled store, realtime video chat and ShrinkURL.' },
+      ] },
+      { key: 'svelte', label: 'Svelte 5', icon: 'svelte', uses: [
+        { where: 'Sadhana Record', what: 'Role-based PWA with a 60 KB startup budget and lazy screens per role.' },
+      ] },
+      { key: 'pwa', label: 'PWA and Web Push', uses: [
+        { where: 'Sadhana Record', what: 'Offline shell, a nightly push to every member, and a Play Store package.' },
+        { where: '6S Planner', what: 'Offline-ready planner with reports exported to PDF.' },
+      ] },
+      { key: 'rtc', label: 'WebRTC and Socket.io', icon: 'webrtc', uses: [
+        { where: 'Video chat', what: 'Peer-to-peer video with Socket.io signalling, deployed on Render and Vercel.' },
+      ] },
+      { key: 'css', label: 'CSS and design systems', icon: 'tailwindcss', uses: [
+        { where: 'Every project', what: 'Responsive from 280 px foldables to ultrawide, in light and dark.' },
+        { where: 'This site', what: 'Astro, Tailwind and about 22 KB of JavaScript.' },
+      ] },
+    ],
+  },
+  {
+    name: 'Platform',
+    skills: [
+      { key: 'cloudflare', label: 'Cloudflare Workers, D1, Pages', icon: 'cloudflare', uses: [
+        { where: 'Sadhana Record', what: 'Sized for 2,000 to 5,000 members inside the free plan.' },
+        { where: '6S Planner', what: 'Pages Functions and D1 with optimistic concurrency.' },
+        { where: 'Preacher Library', what: 'Static site with middleware, built only from reviewed pages.' },
+      ] },
+      { key: 'krakend', label: 'API gateways', icon: 'krakend', uses: [
+        { where: 'Dentalkart', what: 'KrakenD routes and permissions for returns, order tracking and admin tools.' },
+      ] },
+      { key: 'linux', label: 'Linux, Nginx, Docker', icon: 'docker', uses: [
+        { where: 'Exotel', what: 'Linux and Nginx deployments and production support through go-live.' },
+        { where: 'ShrinkURL', what: 'Containerised backend for portable deploys.' },
+      ] },
+      { key: 'ci', label: 'CI/CD', icon: 'gitlab', uses: [
+        { where: 'Dentalkart KB', what: 'GitLab pipeline with secret detection, SAST and preview builds.' },
+        { where: 'Sadhana Record', what: 'A release gate that compares the build with live before shipping.' },
+      ] },
+      { key: 'voice', label: 'Telephony and IVR', uses: [
+        { where: 'Exotel', what: 'IVR flows, auto-dialers, voice blasts and click-to-call for enterprise clients.' },
+      ] },
+    ],
+  },
+  {
+    name: 'Quality',
+    skills: [
+      { key: 'e2e', label: 'Browser testing', uses: [
+        { where: 'Sadhana Record', what: '1,809 checks across every role and 11 screen widths.' },
+        { where: 'Handbook', what: 'A 128-screenshot visual matrix on every build.' },
+      ] },
+      { key: 'unit', label: 'Unit and integration tests', icon: 'vitest', uses: [
+        { where: 'Sadhana Record', what: '30 server suites for access rules, ownership and scoring.' },
+        { where: 'Voice-enabled e‑commerce', what: 'Jest, Mocha and Cypress, with GitHub Actions.' },
+      ] },
+      { key: 'perf', label: 'Load and performance', uses: [
+        { where: 'Sadhana Record', what: 'Load test of 2,000 seeded members; one query cut from 2,111 rows to 116.' },
+      ] },
+      { key: 'dsa', label: 'C++ and algorithms', icon: 'cplusplus', uses: [
+        { where: 'LeetCode', what: 'Top 5% in a weekly contest; 500+ problems solved.' },
+        { where: 'Order book', what: 'MBO to MBP-10 reconstruction from market data.' },
+      ] },
+    ],
+  },
+];

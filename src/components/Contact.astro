@@ -1,0 +1,48 @@
+---
+import Icon from './Icon.astro';
+import { Image } from 'astro:assets';
+import portrait from '../assets/photos/portrait.jpg';
+import { profile } from '../data/profile';
+---
+<section id="contact" class="cv scroll-mt-20 border-t border-line" aria-labelledby="contact-h">
+  <div class="wrap grid gap-12 py-24 md:py-32 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <div data-reveal class="mb-8 flex items-center gap-4">
+        <Image src={portrait} alt="" width={112} height={112} class="size-14 rounded-full object-cover ring-1 ring-line-strong" />
+        <div>
+          <p class="font-semibold">{profile.name}</p>
+          <p class="text-sm text-muted">{profile.role}, {profile.focus}</p>
+        </div>
+      </div>
+      <h2 id="contact-h" data-reveal class="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-balance md:text-6xl">
+        Building something that has to work? I'd like to hear about it.
+      </h2>
+      <p data-reveal style="--i:1" class="mt-6 max-w-[48ch] text-lg text-muted">
+        Open to conversations about backend and full-stack work. Email is the quickest way to reach me.
+      </p>
+      <div data-reveal style="--i:2" class="mt-10 flex flex-wrap items-center gap-3">
+        <a href={`mailto:${profile.email}`} class="btn btn-primary h-12 px-6 text-base"><Icon name="envelope-simple" size={18} /> Email me</a>
+        <button type="button" data-copy-email class="btn btn-ghost h-12 px-5 font-mono text-sm" aria-label={`Copy ${profile.email}`}>
+          {profile.email} <Icon name="copy" size={16} class="text-faint" />
+        </button>
+      </div>
+    </div>
+    <ul data-reveal style="--i:2" class="grid content-end gap-px self-end overflow-hidden rounded-(--radius) border border-line bg-line lg:col-span-4 lg:col-start-9">
+      {[
+        { label: 'GitHub', handle: 'Praveen7j7', href: profile.links.github, icon: 'github-logo' },
+        { label: 'GitLab', handle: 'praveenjha', href: profile.links.gitlab, icon: 'gitlab-logo' },
+        { label: 'LinkedIn', handle: 'praveenjha07', href: profile.links.linkedin, icon: 'linkedin-logo' },
+      ].map((l) => (
+        <li class="bg-surface">
+          <a href={l.href} target="_blank" rel="me noopener" class="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-surface-2">
+            <Icon name={l.icon} size={20} class="text-muted" />
+            <span class="font-medium">{l.label}</span>
+            <span class="ml-auto font-mono text-sm text-faint">{l.handle}</span>
+            <Icon name="arrow-up-right" size={16} class="text-faint transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        </li>
+      ))}
+      <li class="bg-surface px-5 py-4 text-sm text-muted">Based in {profile.location}</li>
+    </ul>
+  </div>
+</section>

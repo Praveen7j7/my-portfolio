@@ -1,0 +1,78 @@
+---
+import Icon from './Icon.astro';
+import Shot from './Shot.astro';
+import SystemMap from './SystemMap.astro';
+import { Image } from 'astro:assets';
+import { profile } from '../data/profile';
+import portrait from '../assets/photos/portrait.jpg';
+import handbookLight from '../assets/shots/handbook-light.png';
+import handbookDark from '../assets/shots/handbook-dark.png';
+import kbLight from '../assets/shots/dkkb-light.png';
+import kbDark from '../assets/shots/dkkb-dark.png';
+import dayLight from '../assets/shots/sadhana-day-light.png';
+import dayDark from '../assets/shots/sadhana-day-dark.png';
+
+const words = 'From the database to the screen.'.split(' ');
+---
+<section class="hero relative isolate" data-hero>
+  <!-- Soft accent light that follows the pointer (feedback that the page is alive, no layout cost). -->
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(520px_circle_at_var(--hx,70%)_var(--hy,30%),color-mix(in_oklab,var(--accent)_10%,transparent),transparent_70%)]" aria-hidden="true"></div>
+  <div class="wrap grid items-center gap-12 pb-16 pt-10 md:pt-16 lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-16">
+    <div class="lg:col-span-6">
+      <p class="rise mb-6 inline-flex items-center gap-2.5 font-mono text-[13px] text-muted" style="--i:0">
+        <Image src={portrait} alt="" width={64} height={64} loading="eager" class="size-8 rounded-full object-cover ring-2 ring-accent/70 ring-offset-2 ring-offset-bg" />
+        {profile.availability && <span class="relative flex size-2" aria-hidden="true"><span class="absolute inline-flex size-full rounded-full bg-accent opacity-75 motion-safe:animate-ping"></span><span class="relative inline-flex size-2 rounded-full bg-accent"></span></span>}
+        {profile.role}, {profile.focus}{profile.availability && `, ${profile.availability}`}
+      </p>
+      <h1 class="text-[2.9rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-[4.1rem] xl:text-[4.6rem]" aria-label={words.join(' ')}>
+        {words.map((w, i) => (
+          <>
+            <span class="inline-block overflow-hidden pb-[0.08em] align-bottom" aria-hidden="true">
+              <span class:list={['word inline-block', w === 'screen.' && 'text-accent-text']} style={`--i:${i + 1}`}>{w}</span>
+            </span>{i < words.length - 1 && ' '}
+          </>
+        ))}
+      </h1>
+      <p class="rise mt-6 max-w-[34rem] text-lg leading-relaxed text-muted" style="--i:6">
+        I'm Praveen. I design data models, APIs and fast interfaces, then test them hard and ship them to production.
+      </p>
+      <div class="rise mt-9 flex flex-wrap gap-3" style="--i:7">
+        <a href="/#work" class="btn btn-primary" data-magnetic>View work <Icon name="arrow-down" size={16} /></a>
+        <a href={`mailto:${profile.email}`} class="btn btn-ghost"><Icon name="envelope-simple" size={18} /> Email me</a>
+      </div>
+    </div>
+
+    <!-- Desktop: the interactive stack map. -->
+    <div class="rise hidden lg:col-span-6 lg:block" style="--i:4">
+      <SystemMap />
+    </div>
+
+    <!-- Phones and tablets: real screenshots of shipped products, layered. -->
+    <div class="rise relative lg:hidden" style="--i:4">
+      <div class="relative mx-auto aspect-[1.08] w-full max-w-[620px]">
+        <div class="absolute right-0 top-[4%] w-[78%]">
+          <Shot light={kbLight} dark={kbDark} alt="Dentalkart Engineering KB start page" sizes="78vw" class="opacity-70" />
+        </div>
+        <div class="absolute bottom-[8%] right-[6%] w-[80%]">
+          <Shot light={handbookLight} dark={handbookDark} alt="The Backend Engineering Handbook home page" sizes="80vw" />
+        </div>
+        <div class="absolute bottom-0 left-0 w-[30%]">
+          <Shot light={dayLight} dark={dayDark} kind="phone" alt="Sadhana Record daily form on a phone" sizes="30vw" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .word {
+      animation: word-up 1s var(--ease-out-expo) both;
+      animation-delay: calc(var(--i) * 70ms + 80ms);
+    }
+    @keyframes word-up {
+      from { transform: translateY(105%); }
+      to { transform: none; }
+    }
+  }
+</style>

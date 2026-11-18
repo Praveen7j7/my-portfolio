@@ -1,0 +1,50 @@
+---
+// A journey across systems as connected steps. A lime pulse runs down the line to show the order of events.
+interface Props {
+  steps: { system: string; step: string }[];
+  compact?: boolean;
+}
+const { steps, compact = false } = Astro.props;
+---
+<ol class="flow relative grid" style={`--n:${steps.length}`} aria-label="How the journey moves through each system">
+  <span class="line" aria-hidden="true"><span class="pulse"></span></span>
+  {steps.map((s, i) => (
+    <li class:list={['relative grid grid-cols-[2.25rem_1fr] items-start gap-3', compact ? 'py-2' : 'py-3']}>
+      <span class="z-[1] mt-0.5 grid size-9 place-items-center rounded-full border border-line-strong bg-surface font-mono text-xs text-muted" aria-hidden="true">{i + 1}</span>
+      <div class="rounded-[12px] border border-line bg-surface px-4 py-3">
+        <p class="font-mono text-[12px] text-accent-text">{s.system}</p>
+        <p class:list={['mt-0.5 leading-snug text-ink', compact ? 'text-sm' : 'text-[15px]']}>{s.step}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .line {
+    position: absolute;
+    left: calc(1.125rem - 0.5px);
+    top: 1.75rem;
+    bottom: 1.75rem;
+    width: 1px;
+    background: var(--line-strong);
+    overflow: hidden;
+    container-type: size;
+  }
+  .pulse {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 22%;
+    will-change: transform;
+    background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+    transform: translateY(-100%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse { animation: run 3.2s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+    @keyframes run {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(100cqh); }
+    }
+  }
+</style>

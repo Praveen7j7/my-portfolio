@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import { archive } from '../data/archive';
+import { profile } from '../data/profile';
+const filters = [
+  { key: 'all', label: 'All' },
+  { key: 'Platforms and tools', label: 'Platforms and tools' },
+  { key: 'Open source', label: 'Open source' },
+];
+---
+<section id="more" class="cv scroll-mt-20 border-t border-line" aria-labelledby="more-h" data-archive>
+  <div class="wrap py-24 md:py-28">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <h2 id="more-h" data-reveal class="text-3xl font-semibold tracking-[-0.025em] md:text-4xl">More work</h2>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+        {filters.map((f, i) => (
+          <button type="button" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'} class="h-9 rounded-full border border-line px-4 text-sm text-muted transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg">
+            {f.label}
+          </button>
+        ))}
+      </div>
+    </div>
+    <ul class="mt-10 grid gap-px overflow-hidden rounded-(--radius) border border-line bg-line sm:grid-cols-2 xl:grid-cols-3">
+      {archive.map((a) => {
+        const Tag = a.href ? 'a' : 'div';
+        return (
+          <li data-tile={a.group} class="bg-surface">
+            <Tag
+              href={a.href}
+              target={a.href ? '_blank' : undefined}
+              rel={a.href ? 'noopener' : undefined}
+              class:list={['group flex h-full flex-col p-6', a.href && 'transition-colors hover:bg-surface-2']}
+            >
+              <div class="flex items-start justify-between gap-4">
+                <h3 class="font-semibold tracking-[-0.01em]">{a.title}</h3>
+                {a.href && <Icon name="arrow-up-right" size={16} class="mt-0.5 shrink-0 text-faint transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />}
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{a.blurb}</p>
+              <p class="mt-auto pt-5 font-mono text-xs text-faint">{a.tags.join(' / ')}</p>
+            </Tag>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="mt-6 text-sm text-muted">
+      The full list is on <a class="link-u text-ink" href={profile.links.github} target="_blank" rel="noopener">GitHub</a> and <a class="link-u text-ink" href={profile.links.gitlab} target="_blank" rel="noopener">GitLab</a>.
+    </p>
+  </div>
+</section>

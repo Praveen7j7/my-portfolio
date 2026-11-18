@@ -1,0 +1,26 @@
+---
+// Inline SVG from Phosphor (UI icons) or Simple Icons (brand logos), read at build time.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+  name: string;
+  brand?: boolean;
+  size?: number;
+  class?: string;
+  label?: string;
+}
+const { name, brand = false, size = 20, class: cls = '', label } = Astro.props;
+const dir = brand
+  ? 'node_modules/simple-icons/icons'
+  : 'node_modules/@phosphor-icons/core/assets/regular';
+let svg = readFileSync(join(process.cwd(), dir, `${name}.svg`), 'utf8')
+  .replace(/<title>.*?<\/title>/, '')
+  .replace(/ role="img"/, '');
+const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"';
+svg = svg.replace(
+  '<svg',
+  `<svg width="${size}" height="${size}" fill="currentColor" class="${cls}" ${a11y}`,
+);
+---
+<Fragment set:html={svg} />

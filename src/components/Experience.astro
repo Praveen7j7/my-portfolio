@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import { experience, education, recognition, profile } from '../data/profile';
+---
+<section id="experience" class="cv wrap scroll-mt-20 py-24 md:py-32" aria-labelledby="exp-h">
+  <h2 id="exp-h" data-reveal class="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-5xl">Experience</h2>
+  <ol class="relative mt-14 grid gap-14 before:absolute before:bottom-2 before:left-[5px] before:top-2 before:w-px before:bg-line md:before:left-[calc(25%+5px)]">
+    {experience.map((job, i) => (
+      <li data-reveal style={`--i:${i}`} class="relative grid gap-3 pl-8 md:grid-cols-4 md:gap-8 md:pl-0">
+        <span class:list={['absolute left-0 top-2 size-[11px] rounded-full border-2 border-bg md:left-[25%]', i === 0 ? 'bg-accent' : 'bg-line-strong']} aria-hidden="true"></span>
+        <div class="md:pr-10 md:text-right">
+          <p class="font-mono text-sm text-faint">{job.when}</p>
+          <p class="mt-1 hidden text-sm text-faint md:block">{job.where}</p>
+        </div>
+        <div class="md:col-span-3 md:pl-10">
+          <h3 class="text-xl font-semibold tracking-[-0.015em]">{job.role}</h3>
+          <p class="text-muted">{job.org}<span class="md:hidden">, {job.where}</span></p>
+          <p class="mt-3 max-w-[62ch] leading-relaxed text-ink/90">{job.summary}</p>
+          <ul class="mt-4 grid max-w-[62ch] gap-2">
+            {job.points.map((pt) => (
+              <li class="relative pl-5 leading-relaxed text-muted before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-2.5 before:bg-accent-text">{pt}</li>
+            ))}
+          </ul>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <div class="mt-20 grid gap-5 md:grid-cols-3">
+    <div data-reveal class="rounded-(--radius) border border-line bg-surface p-6 sm:p-8">
+      <Icon name="graduation-cap" size={22} class="text-accent-text" />
+      <p class="mt-5 text-sm text-faint">{education.when}</p>
+      <p class="mt-1 text-lg font-semibold tracking-[-0.015em]">{education.degree}</p>
+      <p class="mt-1 text-muted">{education.school}</p>
+    </div>
+    {recognition.map((r, i) => (
+      <a data-reveal style={`--i:${i + 1}`} href={profile.links.leetcode} target="_blank" rel="noopener" class="spot group relative rounded-(--radius) border border-line bg-surface p-6 transition-colors hover:bg-surface-2 sm:p-8">
+        <div class="flex items-start justify-between">
+          <p class="font-mono text-4xl font-medium tracking-tight">{r.value}</p>
+          <Icon name="arrow-up-right" size={16} class="text-faint transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </div>
+        <p class="mt-3 leading-relaxed text-muted">{r.label}</p>
+      </a>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+
+type Item = { group: string; label: string; hint?: string; icon: string; href?: string; action?: string; external?: boolean };
+const items: Item[] = [
+  ...work.map((w) => ({ group: 'Case studies', label: w.data.title, hint: w.data.context, icon: 'arrow-right', href: `/work/${w.id}/` })),
+  { group: 'Go to', label: 'About me', icon: 'hash', href: '/#about' },
+  { group: 'Go to', label: 'Selected work', icon: 'hash', href: '/#work' },
+  { group: 'Go to', label: 'How I work', icon: 'hash', href: '/#approach' },
+  { group: 'Go to', label: 'Skills', icon: 'hash', href: '/#skills' },
+  { group: 'Go to', label: 'Experience', icon: 'hash', href: '/#experience' },
+  { group: 'Go to', label: 'More work', icon: 'hash', href: '/#more' },
+  { group: 'Go to', label: 'Contact', icon: 'hash', href: '/#contact' },
+  { group: 'Actions', label: 'Copy email address', hint: profile.email, icon: 'copy', action: 'copy-email' },
+  { group: 'Actions', label: 'Switch colour theme', icon: 'circle-half', action: 'theme' },
+  { group: 'Links', label: 'GitHub', hint: 'Praveen7j7', icon: 'github-logo', href: profile.links.github, external: true },
+  { group: 'Links', label: 'GitLab', hint: 'praveenjha', icon: 'gitlab-logo', href: profile.links.gitlab, external: true },
+  { group: 'Links', label: 'LinkedIn', icon: 'linkedin-logo', href: profile.links.linkedin, external: true },
+  { group: 'Links', label: 'LeetCode', hint: 'top 5% weekly contest', icon: 'code', href: profile.links.leetcode, external: true },
+];
+const groups = [...new Set(items.map((i) => i.group))];
+---
+<dialog
+  data-palette
+  class="m-0 mx-auto mt-[12vh] w-[min(640px,calc(100vw-32px))] max-w-none overflow-hidden rounded-(--radius) border border-line-strong bg-surface p-0 text-ink shadow-(--shadow) backdrop:bg-black/40 backdrop:backdrop-blur-sm"
+  aria-label="Command menu"
+  transition:persist
+>
+  <div class="flex items-center gap-3 border-b border-line px-4">
+    <Icon name="magnifying-glass" size={18} class="shrink-0 text-faint" />
+    <label for="palette-q" class="sr-only">Search pages and actions</label>
+    <input
+      id="palette-q"
+      data-palette-input
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Search projects, sections, actions"
+      class="h-14 w-full bg-transparent text-base text-ink outline-none placeholder:text-faint"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="palette-list"
+      aria-autocomplete="list"
+    />
+    <kbd class="rounded-md border border-line px-1.5 font-mono text-[11px] text-faint">Esc</kbd>
+  </div>
+  <ul id="palette-list" role="listbox" class="max-h-[min(60vh,440px)] overflow-y-auto p-2" data-palette-list>
+    {groups.map((g) => (
+      <li role="presentation" data-group={g}>
+        <p class="px-3 pb-1 pt-3 text-xs text-faint" aria-hidden="true">{g}</p>
+        <ul role="group" aria-label={g}>
+          {items.filter((i) => i.group === g).map((i) => (
+            <li
+              role="option"
+              aria-selected="false"
+              data-item
+              data-label={`${i.label} ${i.hint ?? ''} ${g}`.toLowerCase()}
+              data-href={i.href}
+              data-action={i.action}
+              data-external={i.external ? '1' : undefined}
+              class="flex cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm aria-selected:bg-surface-2 aria-selected:text-ink"
+            >
+              <Icon name={i.icon} size={16} class="shrink-0 text-faint" />
+              <span class="font-medium">{i.label}</span>
+              {i.hint && <span class="ml-auto truncate text-xs text-faint">{i.hint}</span>}
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+    <li role="presentation" data-empty hidden class="px-3 py-10 text-center text-sm text-faint">
+      Nothing matches. Try a project name such as "Sadhana" or "handbook".
+    </li>
+  </ul>
+  <p class="sr-only" aria-live="polite" data-palette-status></p>
+</dialog>
+<div data-toast role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 translate-y-4 rounded-full bg-ink px-4 py-2 text-sm text-bg opacity-0 transition-all duration-300" transition:persist></div>
