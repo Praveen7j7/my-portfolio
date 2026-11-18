@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Shot from '../../components/Shot.astro';
 import Flow from '../../components/Flow.astro';
+import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
   const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
@@ -26,7 +27,7 @@ const phone = d.cover?.kind === 'phone';
 <Base title={d.title} description={d.summary}>
   <article>
     <header class="wrap pb-12 pt-10 md:pt-14">
-      <a href="/#work" class="group inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
+      <a href={url('/#work')} class="group inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
         <Icon name="arrow-left" size={16} class="transition-transform duration-500 ease-out-expo group-hover:-translate-x-1" /> All work
       </a>
       <div class="mt-10 grid gap-10 lg:grid-cols-12">
@@ -130,7 +131,7 @@ const phone = d.cover?.kind === 'phone';
     </div>
 
     <nav class="border-t border-line" aria-label="Next case study">
-      <a href={`/work/${next.id}/`} class="wrap group flex flex-col gap-2 py-14 md:flex-row md:items-end md:justify-between md:py-20">
+      <a href={url(`/work/${next.id}/`)} class="wrap group flex flex-col gap-2 py-14 md:flex-row md:items-end md:justify-between md:py-20">
         <div>
           <p class="text-sm text-faint">Next case study</p>
           <p class="mt-2 text-3xl font-semibold tracking-[-0.025em] md:text-5xl">{next.data.title}</p>

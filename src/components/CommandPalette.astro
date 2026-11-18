@@ -2,19 +2,20 @@
 import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
 import { profile } from '../data/profile';
+import { url } from '../lib/url';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 
 type Item = { group: string; label: string; hint?: string; icon: string; href?: string; action?: string; external?: boolean };
 const items: Item[] = [
-  ...work.map((w) => ({ group: 'Case studies', label: w.data.title, hint: w.data.context, icon: 'arrow-right', href: `/work/${w.id}/` })),
-  { group: 'Go to', label: 'About me', icon: 'hash', href: '/#about' },
-  { group: 'Go to', label: 'Selected work', icon: 'hash', href: '/#work' },
-  { group: 'Go to', label: 'How I work', icon: 'hash', href: '/#approach' },
-  { group: 'Go to', label: 'Skills', icon: 'hash', href: '/#skills' },
-  { group: 'Go to', label: 'Experience', icon: 'hash', href: '/#experience' },
-  { group: 'Go to', label: 'More work', icon: 'hash', href: '/#more' },
-  { group: 'Go to', label: 'Contact', icon: 'hash', href: '/#contact' },
+  ...work.map((w) => ({ group: 'Case studies', label: w.data.title, hint: w.data.context, icon: 'arrow-right', href: url(`/work/${w.id}/`) })),
+  { group: 'Go to', label: 'About me', icon: 'hash', href: url('/#about') },
+  { group: 'Go to', label: 'Selected work', icon: 'hash', href: url('/#work') },
+  { group: 'Go to', label: 'How I work', icon: 'hash', href: url('/#approach') },
+  { group: 'Go to', label: 'Skills', icon: 'hash', href: url('/#skills') },
+  { group: 'Go to', label: 'Experience', icon: 'hash', href: url('/#experience') },
+  { group: 'Go to', label: 'More work', icon: 'hash', href: url('/#more') },
+  { group: 'Go to', label: 'Contact', icon: 'hash', href: url('/#contact') },
   { group: 'Actions', label: 'Copy email address', hint: profile.email, icon: 'copy', action: 'copy-email' },
   { group: 'Actions', label: 'Switch colour theme', icon: 'circle-half', action: 'theme' },
   { group: 'Links', label: 'GitHub', hint: 'Praveen7j7', icon: 'github-logo', href: profile.links.github, external: true },

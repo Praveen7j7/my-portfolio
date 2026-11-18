@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import Shot from './Shot.astro';
 import Flow from './Flow.astro';
+import { url } from '../lib/url';
 
 const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const [featured, ...rest] = all;
@@ -28,7 +29,7 @@ const dk = byId['dentalkart-platform'];
     <div class="flex flex-col p-6 sm:p-10 lg:col-span-6">
       <p class="text-sm text-faint">{f.context}, {f.year}</p>
       <h3 class="mt-2 text-3xl font-semibold tracking-[-0.025em] md:text-4xl">
-        <a href={`/work/${featured.id}/`} class="after:absolute after:inset-0 after:z-[2] focus-visible:outline-none">{f.title}</a>
+        <a href={url(`/work/${featured.id}/`)} class="after:absolute after:inset-0 after:z-[2] focus-visible:outline-none">{f.title}</a>
       </h3>
       <p class="mt-4 max-w-[46ch] text-lg leading-relaxed text-muted">{f.tagline}</p>
       <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-6">
@@ -79,7 +80,7 @@ const dk = byId['dentalkart-platform'];
     <div class="order-1 flex flex-col p-6 sm:p-10 lg:order-2 lg:col-span-6">
       <p class="text-sm text-faint">{dk.data.context}, {dk.data.year}</p>
       <h3 class="mt-2 text-3xl font-semibold tracking-[-0.025em] md:text-4xl">
-        <a href={`/work/${dk.id}/`} class="after:absolute after:inset-0 after:z-[2] focus-visible:outline-none">{dk.data.title}</a>
+        <a href={url(`/work/${dk.id}/`)} class="after:absolute after:inset-0 after:z-[2] focus-visible:outline-none">{dk.data.title}</a>
       </h3>
       <p class="mt-4 max-w-[46ch] text-lg leading-relaxed text-muted">{dk.data.tagline}</p>
       <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-6">
@@ -111,7 +112,7 @@ const dk = byId['dentalkart-platform'];
           <div class="p-6 sm:p-8">
             <p class="text-sm text-faint">{d.context}</p>
             <h3 class="mt-1.5 text-2xl font-semibold tracking-[-0.02em]">
-              <a href={`/work/${w.id}/`} class="after:absolute after:inset-0 after:z-[2] focus-visible:outline-none">{d.title}</a>
+              <a href={url(`/work/${w.id}/`)} class="after:absolute after:inset-0 after:z-[2] focus-visible:outline-none">{d.title}</a>
             </h3>
             <p class="mt-3 max-w-[52ch] leading-relaxed text-muted">{d.tagline}</p>
           </div>
@@ -132,7 +133,7 @@ const dk = byId['dentalkart-platform'];
         <div class="flex flex-col">
           <p class="text-sm text-faint">{planner.data.context}</p>
           <h3 class="mt-1.5 text-2xl font-semibold tracking-[-0.02em]">
-            <a href={`/work/${planner.id}/`} class="after:absolute after:inset-0 after:z-[2] focus-visible:outline-none">{planner.data.title}</a>
+            <a href={url(`/work/${planner.id}/`)} class="after:absolute after:inset-0 after:z-[2] focus-visible:outline-none">{planner.data.title}</a>
           </h3>
           <p class="mt-3 max-w-[44ch] leading-relaxed text-muted">{planner.data.tagline}</p>
           <div class="mt-auto flex flex-wrap gap-2 pt-8">

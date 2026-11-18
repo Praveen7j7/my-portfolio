@@ -4,6 +4,7 @@ import Shot from './Shot.astro';
 import SystemMap from './SystemMap.astro';
 import { Image } from 'astro:assets';
 import { profile } from '../data/profile';
+import { url } from '../lib/url';
 import portrait from '../assets/photos/portrait.jpg';
 import handbookLight from '../assets/shots/handbook-light.png';
 import handbookDark from '../assets/shots/handbook-dark.png';
@@ -37,7 +38,7 @@ const words = 'From the database to the screen.'.split(' ');
         I'm Praveen. I design data models, APIs and fast interfaces, then test them hard and ship them to production.
       </p>
       <div class="rise mt-9 flex flex-wrap gap-3" style="--i:7">
-        <a href="/#work" class="btn btn-primary" data-magnetic>View work <Icon name="arrow-down" size={16} /></a>
+        <a href={url('/#work')} class="btn btn-primary" data-magnetic>View work <Icon name="arrow-down" size={16} /></a>
         <a href={`mailto:${profile.email}`} class="btn btn-ghost"><Icon name="envelope-simple" size={18} /> Email me</a>
       </div>
     </div>

@@ -30,4 +30,9 @@ Lines marked `CONFIRM` in `src/data/profile.ts` still need checking.
 
 ## Deploy
 
-Any static host works. On Cloudflare Pages: build command `npm run build`, output directory `dist`. Set `SITE_URL` to the final domain so canonical links and the sitemap use it.
+Every push to `main` builds the site and publishes it to GitHub Pages through `.github/workflows/deploy.yml`:
+**https://praveen7j7.github.io/my-portfolio/**
+
+One-time setup: in the repository, Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+
+Internal links go through `url()` in `src/lib/url.ts`, so the site works under the `/my-portfolio` path. To serve it from a custom domain or another host (Cloudflare Pages: build `npm run build`, output `dist`), set `SITE_URL` to the domain and `BASE_PATH=/`.

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import { url } from '../lib/url';
 ---
 <Base title="Page not found">
   <section class="wrap grid min-h-[70dvh] content-center py-24">
@@ -8,7 +9,7 @@ import Icon from '../components/Icon.astro';
     <h1 class="mt-3 max-w-[16ch] text-5xl font-semibold tracking-[-0.03em]">This page is not here.</h1>
     <p class="mt-4 max-w-[48ch] text-lg text-muted">The link may be old. The case studies and contact details are on the home page.</p>
     <div class="mt-8 flex flex-wrap gap-3">
-      <a href="/" class="btn btn-primary"><Icon name="arrow-left" size={16} /> Back home</a>
+      <a href={url('/')} class="btn btn-primary"><Icon name="arrow-left" size={16} /> Back home</a>
       <button type="button" data-open-palette class="btn btn-ghost"><Icon name="magnifying-glass" size={16} /> Search the site</button>
     </div>
   </section>
