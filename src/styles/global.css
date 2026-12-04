@@ -89,7 +89,7 @@
     scroll-padding-top: 88px;
   }
   body {
-    background: var(--bg);
+    /* No background here: html paints it, so the 3D canvas behind the page stays visible. */
     font-family: var(--font-sans);
     min-height: 100dvh;
     overflow-x: clip;
@@ -255,6 +255,22 @@
   opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+
+/* The site-wide 3D layer. Fixed behind everything, faded in once the first frame is drawn. */
+.blocks3d {
+  position: fixed;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+.blocks3d[data-ready] { opacity: 0.7; }
+/* Phones have no side gutters, so the blocks pass behind text there: keep them fainter. */
+@media (max-width: 700px) { .blocks3d[data-ready] { opacity: 0.4; } }
+@media print { .blocks3d { display: none; } }
 
 /* Screenshot pair: shows the light or dark capture to match the theme.
    Unlayered on purpose so no utility class can override it. */

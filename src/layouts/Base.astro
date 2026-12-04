@@ -63,6 +63,8 @@ const og = new URL(url('/og.png'), Astro.site);
     <ClientRouter fallback="swap" />
   </head>
   <body class="font-sans">
+    <!-- 3D blocks behind every page. Three.js loads after the page is visible, and never for reduced motion. -->
+    <canvas data-blocks3d class="blocks3d" aria-hidden="true"></canvas>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink">Skip to content</a>
     <Nav />
     <main id="main">

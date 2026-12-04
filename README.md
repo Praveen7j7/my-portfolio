@@ -2,7 +2,7 @@
 
 Personal portfolio of Praveen Jha, software engineer (backend and full stack).
 
-Built with [Astro](https://astro.build) and Tailwind CSS. Static output with under 30 KB of JavaScript up front and a Three.js hero scene that loads after the page is visible, light and dark themes, a command menu (Ctrl/⌘ K), and a case study page for each project.
+Built with [Astro](https://astro.build) and Tailwind CSS. Static output with under 30 KB of JavaScript up front and two Three.js scenes (a point field in the hero, floating blocks behind every page) that load after the page is visible, light and dark themes, a command menu (Ctrl/⌘ K), and a case study page for each project.
 
 ## Run it
 

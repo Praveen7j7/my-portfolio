@@ -302,20 +302,32 @@ function heroGlow(signal: AbortSignal) {
   }, { signal, passive: true });
 }
 
-/* ---------- 3D point field behind the hero ---------- */
-function hero3d(signal: AbortSignal) {
-  const canvas = document.querySelector<HTMLCanvasElement>('[data-hero3d]');
-  if (!canvas || reduceMotion()) return;
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  if (conn?.saveData) return;
-  // Wait until the browser is idle so the scene never competes with the first paint.
-  const start = () => {
-    if (signal.aborted) return;
-    import('./hero3d').then((m) => { if (!signal.aborted) m.mount(canvas, signal); }).catch(() => {});
-  };
+/* ---------- 3D: the point field behind the hero and the blocks behind every page ---------- */
+// Both scenes wait until the browser is idle, so they never compete with the first paint.
+function whenIdle(signal: AbortSignal, run: () => void) {
+  const start = () => { if (!signal.aborted) run(); };
   const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
   if (w.requestIdleCallback) w.requestIdleCallback(start, { timeout: 2500 });
   else window.setTimeout(start, 600);
+}
+function allow3d() {
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  return !reduceMotion() && !conn?.saveData;
+}
+function hero3d(signal: AbortSignal) {
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-hero3d]');
+  if (!canvas || !allow3d()) return;
+  whenIdle(signal, () => {
+    import('./hero3d').then((m) => { if (!signal.aborted) m.mount(canvas, signal); }).catch(() => {});
+  });
+}
+function blocks3d(signal: AbortSignal) {
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-blocks3d]');
+  // The résumé is a document to read and print, so it stays plain.
+  if (!canvas || !allow3d() || /\/resume\/?$/.test(location.pathname)) return;
+  whenIdle(signal, () => {
+    import('./blocks3d').then((m) => { if (!signal.aborted) m.mount(canvas, signal); }).catch(() => {});
+  });
 }
 
 /* ---------- Step lists: end the connecting line at the last circle ---------- */
@@ -416,6 +428,7 @@ export function initPage() {
   magnetic(signal);
   heroGlow(signal);
   hero3d(signal);
+  blocks3d(signal);
   journey(signal);
   flowLines(signal);
 
