@@ -34,7 +34,8 @@ export function mount(canvas: HTMLCanvasElement, signal: AbortSignal) {
   // placed at the same coordinates as the heading it belongs to.
   const scene = new Scene();
   const camera = new OrthographicCamera(-1, 1, 1, -1, -2000, 2000);
-  scene.add(new AmbientLight(0xffffff, 1.7));
+  const ambient = new AmbientLight(0xffffff, 1.7);
+  scene.add(ambient);
   const sun = new DirectionalLight(0xffffff, 2.4);
   sun.position.set(-0.6, 1, 0.9);
   scene.add(sun);
@@ -51,9 +52,11 @@ export function mount(canvas: HTMLCanvasElement, signal: AbortSignal) {
     const get = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
     const dark = document.documentElement.dataset.theme === 'dark';
     fill.color.set(dark ? '#24272b' : get('--surface', '#ffffff'));
-    fillAccent.color.set(get('--accent', '#c4ef4a'));
-    line.color.set(dark ? '#4a4e54' : '#a3a9b0');
-    lineAccent.color.set(dark ? '#c4ef4a' : '#7fa317');
+    fillAccent.color.set(dark ? get('--accent', '#c4ef4a') : '#a6dc12');
+    line.color.set(dark ? '#4a4e54' : '#727a83');
+    lineAccent.color.set(dark ? '#c4ef4a' : '#5d7d0e');
+    // Less fill light on the pale theme, so the side faces shade and each slab reads as a solid.
+    ambient.intensity = dark ? 1.7 : 1.15;
   };
   paint();
   const themeWatch = new MutationObserver(paint);

@@ -93,7 +93,7 @@ export function mount(canvas: HTMLCanvasElement, signal: AbortSignal) {
     const dark = document.documentElement.dataset.theme === 'dark';
     const css = getComputedStyle(document.documentElement).getPropertyValue('--accent-text').trim();
     material.uniforms.uColor.value.set(css || (dark ? '#c4ef4a' : '#3d5f0c'));
-    material.uniforms.uAlpha.value = dark ? 0.55 : 0.4;
+    material.uniforms.uAlpha.value = dark ? 0.55 : 0.6;
   };
   paint();
   const themeWatch = new MutationObserver(paint);
