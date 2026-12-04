@@ -20,7 +20,7 @@ const items = [
     <div class="flex items-center gap-1">
       <ul class="mr-2 hidden items-center gap-1 md:flex">
         {items.map((i) => (
-          <li><a href={i.href} class="rounded-full px-3 py-2 text-sm text-muted transition-colors hover:text-ink">{i.label}</a></li>
+          <li><a href={i.href} class="rounded-full px-2 py-2 text-sm text-muted transition-colors hover:text-ink lg:px-3">{i.label}</a></li>
         ))}
       </ul>
       <button type="button" data-open-palette class="flex h-9 items-center gap-2 rounded-full border border-line px-3 text-sm text-muted transition-colors hover:border-line-strong hover:text-ink" aria-label="Search (command menu)" aria-keyshortcuts="Meta+K Control+K">

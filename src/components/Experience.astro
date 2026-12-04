@@ -7,7 +7,7 @@ const logos = import.meta.glob<string>('../assets/logos/*.svg', { eager: true, q
 const logoOf = (name?: string) => (name ? logos[`../assets/logos/${name}.svg`] : undefined);
 const initials = (org: string) => org.slice(0, 2).toUpperCase();
 ---
-<section id="experience" class="cv wrap scroll-mt-20 py-24 md:py-32" aria-labelledby="exp-h">
+<section id="experience" class="cv wrap py-24 md:py-32" aria-labelledby="exp-h">
   <h2 id="exp-h" data-reveal class="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-5xl">Experience</h2>
   <ol class="relative mt-14 grid gap-14 before:absolute before:bottom-2 before:left-[5px] before:top-2 before:w-px before:bg-line md:before:left-[calc(25%+5px)]">
     {experience.map((job, i) => (

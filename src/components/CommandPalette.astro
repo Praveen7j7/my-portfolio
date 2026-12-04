@@ -6,7 +6,8 @@ import { url } from '../lib/url';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 
-type Item = { group: string; label: string; hint?: string; icon: string; href?: string; action?: string; external?: boolean };
+// `keywords` are searched but not shown.
+type Item = { group: string; label: string; hint?: string; keywords?: string; icon: string; href?: string; action?: string; external?: boolean };
 const items: Item[] = [
   ...work.map((w) => ({ group: 'Case studies', label: w.data.title, hint: w.data.context, icon: 'arrow-right', href: url(`/work/${w.id}/`) })),
   { group: 'Go to', label: 'About me', icon: 'hash', href: url('/#about') },
@@ -15,9 +16,9 @@ const items: Item[] = [
   { group: 'Go to', label: 'Skills', icon: 'hash', href: url('/#skills') },
   { group: 'Go to', label: 'Experience', icon: 'hash', href: url('/#experience') },
   { group: 'Go to', label: 'More work', icon: 'hash', href: url('/#more') },
-  { group: 'Go to', label: 'What I can help with', icon: 'hash', href: url('/#services') },
+  { group: 'Go to', label: 'What I can help with', keywords: 'services hire freelance', icon: 'hash', href: url('/#services') },
   { group: 'Go to', label: 'Contact', icon: 'hash', href: url('/#contact') },
-  { group: 'Go to', label: 'Résumé', hint: 'print or save as PDF', icon: 'arrow-right', href: url('/resume/') },
+  { group: 'Go to', label: 'Résumé', hint: 'print or save as PDF', keywords: 'resume cv', icon: 'arrow-right', href: url('/resume/') },
   { group: 'Actions', label: 'Copy email address', hint: profile.email, icon: 'copy', action: 'copy-email' },
   { group: 'Actions', label: 'Switch colour theme', icon: 'circle-half', action: 'theme' },
   { group: 'Links', label: 'GitHub', hint: 'Praveen7j7', icon: 'github-logo', href: profile.links.github, external: true },
@@ -61,7 +62,7 @@ const groups = [...new Set(items.map((i) => i.group))];
               role="option"
               aria-selected="false"
               data-item
-              data-label={`${i.label} ${i.hint ?? ''} ${g}`.toLowerCase()}
+              data-label={`${i.label} ${i.hint ?? ''} ${i.keywords ?? ''} ${g}`.toLowerCase()}
               data-href={i.href}
               data-action={i.action}
               data-external={i.external ? '1' : undefined}
