@@ -33,7 +33,7 @@ export const experience: Job[] = [
   {
     org: 'Dentalkart',
     role: 'Software Engineer',
-    when: 'Jul 2026 to now', // CONFIRM start month
+    when: 'Jun 2026 to now', // CONFIRM start month (Exotel ended May 2026)
     where: 'New Delhi',
     url: 'https://www.dentalkart.com',
     logo: 'dentalkart',

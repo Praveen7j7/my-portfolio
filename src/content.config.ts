@@ -20,7 +20,7 @@ const work = defineCollection({
       cover: z
         .object({
           light: image(),
-          dark: image(),
+          dark: image().optional(),
           alt: z.string(),
           kind: z.enum(['desktop', 'phone']),
         })

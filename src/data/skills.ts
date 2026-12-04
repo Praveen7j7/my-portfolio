@@ -1,6 +1,6 @@
 // Every skill is backed by where it was used. `icon` is a Simple Icons slug.
 export type Use = { where: string; what: string };
-export type Skill = { key: string; label: string; icon?: string; uses: Use[] };
+export type Skill = { key: string; label: string; icon?: string; ui?: string; uses: Use[] };
 export type Group = { name: string; skills: Skill[] };
 
 export const skillGroups: Group[] = [
@@ -20,7 +20,7 @@ export const skillGroups: Group[] = [
         { where: 'Dentalkart', what: 'Every backend service I work in, plus the admin panel and the storefront.' },
         { where: 'IYF Ops', what: 'Pure domain rules, services and routes, fully typed.' },
       ] },
-      { key: 'apis', label: 'REST APIs and webhooks', uses: [
+      { key: 'apis', ui: 'plugs-connected', label: 'REST APIs and webhooks', uses: [
         { where: 'Exotel', what: 'SMS, voice and OTP APIs integrated into client apps and CRMs, with webhook events.' },
         { where: 'Dentalkart', what: 'Refund status driven by the payment gateway’s webhook.' },
         { where: 'Dentalkart', what: 'Call logs from Zoho Voice webhooks, with a scheduled reconcile for any that are missed.' },
@@ -51,7 +51,7 @@ export const skillGroups: Group[] = [
       { key: 'svelte', label: 'Svelte 5', icon: 'svelte', uses: [
         { where: 'Sadhana Record', what: 'Role-based PWA with a 60 KB startup budget and lazy screens per role.' },
       ] },
-      { key: 'pwa', label: 'PWA and Web Push', uses: [
+      { key: 'pwa', ui: 'device-mobile', label: 'PWA and Web Push', uses: [
         { where: 'Sadhana Record', what: 'Offline shell, a nightly push to every member, and a Play Store package.' },
         { where: '6S Planner', what: 'Offline-ready planner with reports exported to PDF.' },
       ] },
@@ -60,7 +60,7 @@ export const skillGroups: Group[] = [
       ] },
       { key: 'css', label: 'CSS and design systems', icon: 'tailwindcss', uses: [
         { where: 'Every project', what: 'Responsive from 280 px foldables to ultrawide, in light and dark.' },
-        { where: 'This site', what: 'Astro, Tailwind and about 22 KB of JavaScript.' },
+        { where: 'This site', what: 'Astro and Tailwind, with a Three.js scene that loads only after the page is visible.' },
       ] },
     ],
   },
@@ -72,11 +72,11 @@ export const skillGroups: Group[] = [
         { where: '6S Planner', what: 'Pages Functions and D1 with optimistic concurrency.' },
         { where: 'Preacher Library', what: 'Static site with middleware, built only from reviewed pages.' },
       ] },
-      { key: 'krakend', label: 'API gateways', icon: 'krakend', uses: [
+      { key: 'krakend', ui: 'tree-structure', label: 'API gateways', icon: 'krakend', uses: [
         { where: 'Dentalkart', what: 'KrakenD routes and permissions for returns, order tracking and admin tools.' },
         { where: 'Dentalkart', what: 'Service credentials added at the gateway, so none are sent from browser code.' },
       ] },
-      { key: 'logs', label: 'Logging and monitoring', uses: [
+      { key: 'logs', ui: 'pulse', label: 'Logging and monitoring', uses: [
         { where: 'Dentalkart', what: 'One structured log line per request, with phone numbers, emails and free text masked.' },
         { where: 'Sadhana Record', what: 'A release gate that compares the build with live before shipping.' },
       ] },
@@ -88,7 +88,7 @@ export const skillGroups: Group[] = [
         { where: 'This site', what: 'GitHub Actions builds and publishes it on every push.' },
         { where: 'Sadhana Record', what: 'A release gate that compares the build with live before shipping.' },
       ] },
-      { key: 'voice', label: 'Telephony and IVR', uses: [
+      { key: 'voice', ui: 'phone-call', label: 'Telephony and IVR', uses: [
         { where: 'Exotel', what: 'IVR flows, auto-dialers, voice blasts and click-to-call for enterprise clients.' },
         { where: 'Dentalkart', what: 'Click-to-call with Zoho Voice on returns and refunds, with recordings behind login.' },
       ] },
@@ -97,7 +97,7 @@ export const skillGroups: Group[] = [
   {
     name: 'Quality',
     skills: [
-      { key: 'e2e', label: 'Browser testing', uses: [
+      { key: 'e2e', ui: 'browser', label: 'Browser testing', uses: [
         { where: 'Sadhana Record', what: '1,809 checks across every role and 11 screen widths.' },
         { where: 'Handbook', what: 'A 128-screenshot visual matrix on every build.' },
       ] },
@@ -105,7 +105,7 @@ export const skillGroups: Group[] = [
         { where: 'Sadhana Record', what: '30 server suites for access rules, ownership and scoring.' },
         { where: 'Voice-enabled e‑commerce', what: 'Jest, Mocha and Cypress, with GitHub Actions.' },
       ] },
-      { key: 'perf', label: 'Load and performance', uses: [
+      { key: 'perf', ui: 'gauge', label: 'Load and performance', uses: [
         { where: 'Sadhana Record', what: 'Load test of 2,000 seeded members; one query cut from 2,111 rows to 116.' },
       ] },
       { key: 'dsa', label: 'C++ and algorithms', icon: 'cplusplus', uses: [

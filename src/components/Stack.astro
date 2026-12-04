@@ -28,7 +28,9 @@ const first = all[0].key;
                   aria-controls="skill-panel"
                   class="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-sm text-ink transition-[background-color,border-color,color,transform] duration-200 hover:border-line-strong active:scale-[0.97] aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg"
                 >
-                  {hasBrand(s.icon) && <Icon name={s.icon!} brand size={14} class="opacity-80" />}
+                  {hasBrand(s.icon)
+                    ? <Icon name={s.icon!} brand size={14} class="opacity-80" />
+                    : s.ui && <Icon name={s.ui} size={15} class="opacity-80" />}
                   {s.label}
                 </button>
               ))}

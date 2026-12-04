@@ -33,7 +33,7 @@ const loading = eager ? 'eager' : 'lazy';
     </div>
   )}
   <div class:list={[kind === 'phone' && 'overflow-hidden rounded-[22px]']}>
-    <Image src={light} alt={alt} widths={widths} sizes={sizes} loading={loading} fetchpriority={eager ? 'high' : 'auto'} class:list={['w-full', dark ? 'shot-light' : 'block']} />
+    <Image src={light} alt={alt} widths={widths} sizes={sizes} loading={loading} fetchpriority={eager ? 'high' : 'auto'} class:list={['w-full', dark ? 'shot-light' : 'shot-solo block']} />
     {dark && (
       <Image src={dark} alt={alt} widths={widths} sizes={sizes} loading={loading} class="shot-dark w-full" />
     )}

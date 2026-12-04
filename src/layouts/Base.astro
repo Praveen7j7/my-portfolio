@@ -7,8 +7,9 @@ import CommandPalette from '../components/CommandPalette.astro';
 import { profile } from '../data/profile';
 import { url } from '../lib/url';
 // Preloaded so the first paint uses the real fonts and the headline does not shift.
-import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
-import geistMono from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url';
+import fontBody from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import fontDisplay from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import fontMono from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -29,8 +30,9 @@ const og = new URL(url('/og.png'), Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
-    <link rel="preload" as="font" type="font/woff2" href={geist} crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href={geistMono} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={fontBody} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={fontDisplay} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={fontMono} crossorigin />
     <meta name="theme-color" content="#f4f5f6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b0c0d" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />

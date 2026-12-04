@@ -2,7 +2,7 @@
 
 Personal portfolio of Praveen Jha, software engineer (backend and full stack).
 
-Built with [Astro](https://astro.build) and Tailwind CSS. Static output with about 22 KB of JavaScript, light and dark themes, a command menu (Ctrl/⌘ K), and a case study page for each project.
+Built with [Astro](https://astro.build) and Tailwind CSS. Static output with under 30 KB of JavaScript up front and a Three.js hero scene that loads after the page is visible, light and dark themes, a command menu (Ctrl/⌘ K), and a case study page for each project.
 
 ## Run it
 
@@ -38,3 +38,7 @@ Every push to `main` builds the site and publishes it to GitHub Pages through `.
 One-time setup: in the repository, Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 
 Internal links go through `url()` in `src/lib/url.ts`, so the site works under the `/my-portfolio` path. To serve it from a custom domain or another host (Cloudflare Pages: build `npm run build`, output `dist`), set `SITE_URL` to the domain and `BASE_PATH=/`.
+
+## Résumé PDF
+
+`resume-pdf/resume.html` is the one-page résumé. `resume-pdf/build.sh public/Praveen-Jha-Resume.pdf` prints it with Chrome for the site (no phone number). Pass a phone number as a second argument only for a copy you send privately, and keep that copy out of this repository.

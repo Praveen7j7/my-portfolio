@@ -302,6 +302,56 @@ function heroGlow(signal: AbortSignal) {
   }, { signal, passive: true });
 }
 
+/* ---------- 3D point field behind the hero ---------- */
+function hero3d(signal: AbortSignal) {
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-hero3d]');
+  if (!canvas || reduceMotion()) return;
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  if (conn?.saveData) return;
+  // Wait until the browser is idle so the scene never competes with the first paint.
+  const start = () => {
+    if (signal.aborted) return;
+    import('./hero3d').then((m) => { if (!signal.aborted) m.mount(canvas, signal); }).catch(() => {});
+  };
+  const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+  if (w.requestIdleCallback) w.requestIdleCallback(start, { timeout: 2500 });
+  else window.setTimeout(start, 600);
+}
+
+/* ---------- Shipment journey on the logistics card ---------- */
+function journey(signal: AbortSignal) {
+  document.querySelectorAll<HTMLElement>('[data-journey]').forEach((root) => {
+    const steps = [...root.querySelectorAll<HTMLButtonElement>('[data-step]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    if (!steps.length) return;
+    let current = Math.max(0, steps.findIndex((b) => b.getAttribute('aria-pressed') === 'true'));
+    const show = (i: number) => {
+      current = i;
+      steps.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+      panels.forEach((p, n) => p.toggleAttribute('data-active', n === i));
+    };
+    // Walks through the steps on its own while on screen, and stops for good once someone picks a step.
+    let auto = !reduceMotion();
+    let inView = false;
+    let hover = false;
+    let timer = 0;
+    const sync = () => {
+      window.clearInterval(timer);
+      timer = 0;
+      if (auto && inView && !hover) timer = window.setInterval(() => show((current + 1) % steps.length), 2800);
+    };
+    steps.forEach((b, i) =>
+      b.addEventListener('click', () => { auto = false; sync(); show(i); }, { signal }),
+    );
+    root.addEventListener('pointerenter', () => { hover = true; sync(); }, { signal });
+    root.addEventListener('pointerleave', () => { hover = false; sync(); }, { signal });
+    root.addEventListener('focusin', () => { auto = false; sync(); }, { signal });
+    const watch = new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.6 });
+    watch.observe(root);
+    signal.addEventListener('abort', () => { window.clearInterval(timer); watch.disconnect(); });
+  });
+}
+
 /* ---------- More-work filter ---------- */
 function archiveFilter(signal: AbortSignal) {
   const root = document.querySelector<HTMLElement>('[data-archive]');
@@ -347,6 +397,8 @@ export function initPage() {
   skills(signal);
   magnetic(signal);
   heroGlow(signal);
+  hero3d(signal);
+  journey(signal);
 
   if (!globalBound) {
     globalBound = true;

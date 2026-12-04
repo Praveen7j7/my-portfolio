@@ -1,6 +1,7 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
+@import '@fontsource-variable/hanken-grotesk/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
 
 /*
   Design tokens. One accent (signal lime), cool neutrals, both themes.
@@ -61,8 +62,9 @@
 }
 
 @theme {
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, monospace;
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
   --color-bg: var(--bg);
   --color-bg-2: var(--bg-2);
   --color-surface: var(--surface);
@@ -89,9 +91,12 @@
   body {
     background: var(--bg);
     font-family: var(--font-sans);
-    font-feature-settings: 'ss01', 'cv11';
     min-height: 100dvh;
     overflow-x: clip;
+  }
+  /* Headings use the display face; body text and controls stay in the plainer grotesk. */
+  h1, h2, h3 {
+    font-family: var(--font-display);
   }
   ::selection {
     background: var(--accent);
@@ -257,3 +262,5 @@
 .shot-dark { display: none; }
 :root[data-theme='dark'] .shot-light { display: none; }
 :root[data-theme='dark'] .shot-dark { display: block; }
+/* A capture that exists only in light: toned down on the dark theme so it does not glare. */
+:root[data-theme='dark'] .shot-solo { filter: brightness(0.78) saturate(0.92); }

@@ -9,13 +9,14 @@ import portrait from '../assets/photos/portrait.jpg';
 import handbookLight from '../assets/shots/handbook-light.png';
 import handbookDark from '../assets/shots/handbook-dark.png';
 import preacherLight from '../assets/shots/preacher-light.png';
-import preacherDark from '../assets/shots/preacher-dark.png';
 import dayLight from '../assets/shots/sadhana-day-light.png';
 import dayDark from '../assets/shots/sadhana-day-dark.png';
 
 const words = 'From the database to the screen.'.split(' ');
 ---
 <section class="hero relative isolate" data-hero>
+  <!-- 3D point field. Three.js loads after the page is visible, and never for reduced motion. -->
+  <canvas data-hero3d class="hero3d pointer-events-none absolute inset-0 -z-10 size-full" aria-hidden="true"></canvas>
   <!-- Soft accent light that follows the pointer (feedback that the page is alive, no layout cost). -->
   <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(520px_circle_at_var(--hx,70%)_var(--hy,30%),color-mix(in_oklab,var(--accent)_10%,transparent),transparent_70%)]" aria-hidden="true"></div>
   <div class="wrap grid items-center gap-12 pb-16 pt-10 md:pt-16 lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-16">
@@ -52,7 +53,7 @@ const words = 'From the database to the screen.'.split(' ');
     <div class="rise relative lg:hidden" style="--i:4">
       <div class="relative mx-auto aspect-[1.08] w-full max-w-[620px]">
         <div class="absolute right-0 top-[4%] w-[78%]">
-          <Shot light={preacherLight} dark={preacherDark} alt="Preacher Library home page" sizes="78vw" class="opacity-70" />
+          <Shot light={preacherLight} alt="Preacher Library home page" sizes="78vw" class="opacity-70" />
         </div>
         <div class="absolute bottom-[8%] right-[6%] w-[80%]">
           <Shot light={handbookLight} dark={handbookDark} alt="The Backend Engineering Handbook home page" sizes="80vw" />
@@ -66,6 +67,13 @@ const words = 'From the database to the screen.'.split(' ');
 </section>
 
 <style>
+  .hero3d {
+    opacity: 0;
+    transition: opacity 1.4s ease;
+    /* Strongest low in the hero, gone behind the headline and at the bottom edge. */
+    mask-image: linear-gradient(to bottom, transparent 30%, #000 68%, #000 86%, transparent 100%);
+  }
+  .hero3d[data-ready] { opacity: 1; }
   @media (prefers-reduced-motion: no-preference) {
     .word {
       animation: word-up 1s var(--ease-out-expo) both;

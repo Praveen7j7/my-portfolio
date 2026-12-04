@@ -21,7 +21,6 @@ metrics:
     label: places on an interactive map
 cover:
   light: ../../assets/shots/preacher-light.png
-  dark: ../../assets/shots/preacher-dark.png
   alt: The Preacher Library home page with a story of the day, search, and sections for sessions, notes and stories.
   kind: desktop
 architecture:

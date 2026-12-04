@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Praveen Jha, Software Engineer</title>
+<style>
+  @page { size: A4; margin: 9mm 10mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 8.45pt/1.33 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1a1a1a; -webkit-print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  header { text-align: center; padding-bottom: 6pt; border-bottom: 1.2pt solid #1f3a5f; }
+  h1 { font-size: 21pt; letter-spacing: 0.06em; font-weight: 700; color: #1f3a5f; }
+  .title { font-size: 10.5pt; font-weight: 600; margin-top: 1pt; }
+  .contact { margin-top: 4pt; display: flex; flex-wrap: wrap; justify-content: center; gap: 2pt 12pt; font-weight: 600; font-size: 8.4pt; }
+  .contact a { color: #1f3a5f; }
+  main { display: grid; grid-template-columns: 47fr 53fr; gap: 0 14pt; margin-top: 7pt; }
+  h2 { font-size: 10pt; letter-spacing: 0.08em; color: #1f3a5f; border-bottom: 0.8pt solid #9aa7b8; padding-bottom: 1.5pt; margin: 8pt 0 4pt; }
+  section:first-child h2 { margin-top: 0; }
+  .row { display: flex; justify-content: space-between; gap: 8pt; align-items: baseline; }
+  .item { margin-bottom: 6pt; break-inside: avoid; }
+  .name { font-weight: 700; font-size: 9.3pt; }
+  .name a { color: #1f3a5f; }
+  .org { font-weight: 600; }
+  .meta { color: #555; font-size: 8.2pt; white-space: nowrap; }
+  .stack { font-weight: 600; font-size: 8.2pt; color: #333; margin-top: 0.5pt; }
+  ul { list-style: none; margin-top: 2pt; }
+  li { position: relative; padding-left: 8pt; margin-top: 1.6pt; text-align: justify; hyphens: auto; }
+  li::before { content: "•"; position: absolute; left: 0; color: #1f3a5f; }
+  b { font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PRAVEEN JHA</h1>
+  <p class="title">Software Engineer</p>
+  <p class="contact">
+    <!--PHONE-->
+    <a href="mailto:praveen.jha.ug21@nsut.ac.in">praveen.jha.ug21@nsut.ac.in</a>
+    <span>New Delhi, India</span>
+    <a href="https://praveen7j7.github.io/my-portfolio/">Portfolio</a>
+    <a href="https://www.linkedin.com/in/praveenjha07/">LinkedIn</a>
+    <a href="https://github.com/Praveen7j7">GitHub</a>
+    <a href="https://leetcode.com/u/Akdhoksaja/">LeetCode</a>
+  </p>
+</header>
+<main>
+  <div>
+    <section>
+      <h2>EDUCATION</h2>
+      <div class="item">
+        <div class="row"><span class="name">B.Tech. (CSE), 7.71/10.00 CGPA</span><span class="meta">2021 – 2025</span></div>
+        <div class="row"><span class="org">Netaji Subhas University of Technology</span><span class="meta">Dwarka, Delhi</span></div>
+      </div>
+    </section>
+    <section>
+      <h2>PROJECTS</h2>
+      <div class="item">
+        <p class="name"><a href="https://praveen7j7.github.io/my-portfolio/work/sadhana-record/">Sadhana Record</a></p>
+        <p class="stack">Cloudflare Workers | D1 (SQLite) | Svelte 5 | PWA | Web Push | Playwright</p>
+        <ul>
+          <li>Built, as sole engineer, the <b>system of record for a youth organisation</b>: daily records, batches, roles and reports, sized for <b>2,000 to 5,000 members inside Cloudflare's free tier</b>.</li>
+          <li>Shipped <b>77 database migrations</b> to the live D1 database, with access rules decided on the server for every role.</li>
+          <li>Guarded releases with <b>1,809 browser checks</b> across every role and 11 screen widths, and a <b>60 KB startup JavaScript budget</b> enforced on every build.</li>
+          <li>Fixed a query plan so each app open reads <b>18x fewer rows</b>, keeping the app fast on low-end phones.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <p class="name"><a href="https://praveen7j7.github.io/developerMaterial/">The Backend Engineering Handbook</a></p>
+        <p class="stack">Node.js | Markdown | custom static site generator | GitHub Pages</p>
+        <ul>
+          <li>Wrote and published a <b>98-part open handbook</b> on how backend systems work, from a first line of code to system design, with diagrams, real code and production stories.</li>
+          <li>Built the site generator behind it: search, a roadmap, reading routes for each level, and light and dark themes.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <p class="name"><a href="https://praveen7j7.github.io/my-portfolio/work/six-s-planner/">6S Planner</a></p>
+        <p class="stack">Cloudflare Pages Functions | D1 | PWA | ICS feeds | Node test runner</p>
+        <ul>
+          <li>Built an offline-ready planner for organisation leaders with a <b>scheduling engine</b> for habits, meetings and one-to-ones, including skips, pauses and a backlog.</li>
+          <li>Shipped <b>22 schema migrations</b> and <b>optimistic concurrency on every editable row</b>; WhatsApp and calendar work through links and an ICS feed, with <b>no paid APIs</b>.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <p class="name"><a href="https://praveen7j7.github.io/my-portfolio/work/preacher-library/">Preacher Library</a></p>
+        <p class="stack">Static site | Cloudflare Pages | search</p>
+        <ul>
+          <li>Built a fast static library of <b>reviewed preparation pages</b> for every topic in a teaching curriculum, with search across topics, notes and stories, made to be read on a phone.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <p class="name">Earlier projects</p>
+        <ul>
+          <li><b><a href="https://github.com/Praveen7j7/URLShortner">ShrinkURL</a>:</b> URL shortener with JWT auth and REST APIs on PostgreSQL via Drizzle ORM, with a Dockerised backend.</li>
+          <li><b><a href="https://github.com/Praveen7j7/VideoChat2user">VideoChat</a>:</b> peer-to-peer video and audio chat with WebRTC and Socket.io signalling.</li>
+          <li><b><a href="https://github.com/Praveen7j7/AiDrivenEcommerceWebsite">Voice-enabled e-commerce</a>:</b> MERN store driven by voice (Web Speech API) with Razorpay payments and an admin portal.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <div>
+    <section>
+      <h2>EXPERIENCE</h2>
+      <div class="item">
+        <div class="row"><span class="name">Software Engineer</span><span class="meta">Jun 2026 – Present</span></div>
+        <div class="row"><span class="org"><a href="https://www.dentalkart.com">Dentalkart</a></span><span class="meta">New Delhi, India</span></div>
+        <ul>
+          <li>Automated <b>return, replacement and repair orders end to end across seven services</b> (NestJS, MySQL, KrakenD, Next.js), from the website and admin panel to the cart and order services.</li>
+          <li>Built <b>fair auto-assignment</b> of return requests to support agents on a 5-minute cycle, and <b>live refund status</b> driven by payment-gateway webhooks.</li>
+          <li>Built the <b>logistics case screen</b>: one shipment journey from order to delivery, a location check that marks failed delivery attempts near or far from the address, and the customer's support conversations beside the case.</li>
+          <li>Added <b>click-to-call with Zoho Voice</b> to returns and refunds: call logs matched by webhook, a 30-minute reconcile for missed webhooks, and recordings served only to signed-in agents.</li>
+          <li>Fixed an admin page that never loaded by replacing full-table scans with <b>grouped queries and three online indexes</b>, and added structured request logs with personal details masked.</li>
+          <li>Took <b>45+ tickets to production</b> across the storefront, the admin panel, two API gateways and six backend services.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row"><span class="name">Integration &amp; Customization Engineer – I</span><span class="meta">Sep 2025 – May 2026</span></div>
+        <div class="row"><span class="org"><a href="https://exotel.com">Exotel</a></span><span class="meta">Gurugram, India</span></div>
+        <ul>
+          <li>Integrated <b>REST APIs (SMS, Voice, OTP)</b> into client applications and CRMs for enterprise communication workflows.</li>
+          <li>Built and customised <b>IVR systems, auto-dialers, voice blasters and click-to-call modules</b> for call automation at scale.</li>
+          <li>Developed <b>CRM integrations and dashboards in PHP and React</b> to client-specific requirements.</li>
+          <li>Debugged <b>production API and webhook issues</b> from logs and request/response flows, and handled <b>Linux/Nginx deployments</b> and production support.</li>
+          <li>Owned the full lifecycle, from requirement gathering and design to UAT and go-live, for clients including <b>Cars24, SBI Securities and Birla Group</b>.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row"><span class="name">Software Development Engineer Intern</span><span class="meta">Mar 2025 – Aug 2025</span></div>
+        <div class="row"><span class="org"><a href="https://www.itjobxs.com">ITJOBXS</a></span><span class="meta">Gurugram, India</span></div>
+        <ul>
+          <li>Implemented <b>authentication and verification workflows</b> with reCAPTCHA, reducing spam sign-ups.</li>
+          <li>Developed an <b>end-to-end MERN e-commerce application</b>: frontend, backend APIs and database design.</li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <h2>ACHIEVEMENTS</h2>
+      <ul>
+        <li><b>Top 5% global rank</b> in a LeetCode Weekly Contest (1,543 of 35,000+ participants); solved <b>500+ DSA problems</b>.</li>
+        <li>Designed, built and run <b>four production apps</b> used by a youth organisation, as sole engineer.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>TECHNICAL SKILLS</h2>
+      <ul>
+        <li><b>Languages:</b> TypeScript, JavaScript (ES6+), C++, PHP, SQL</li>
+        <li><b>Backend:</b> Node.js, NestJS, Express, REST APIs, webhooks</li>
+        <li><b>Frontend:</b> React, Next.js, Svelte 5, Tailwind CSS, PWA</li>
+        <li><b>Databases:</b> MySQL, PostgreSQL, SQLite (D1), MongoDB</li>
+        <li><b>Platform:</b> Cloudflare Workers and Pages, KrakenD, Docker, Linux, Nginx, GitLab CI, GitHub Actions</li>
+        <li><b>Testing:</b> Playwright, Vitest, Jest, Postman, load testing</li>
+      </ul>
+    </section>
+  </div>
+</main>
+</body>
+</html>

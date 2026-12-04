@@ -63,7 +63,7 @@ const phone = d.cover?.kind === 'phone';
           <>
             {d.gallery?.[0] && (
               <figure class="mt-12 hidden w-[24%] max-w-[260px] overflow-hidden rounded-[28px] border border-line bg-surface p-1.5 shadow-(--shadow) sm:block">
-                <Image src={d.gallery[0].src} alt={d.gallery[0].alt} widths={[320, 480, 720]} sizes="260px" class="rounded-[22px]" />
+                <Image src={d.gallery[0].src} alt={d.gallery[0].alt} widths={[320, 480, 720]} sizes="260px" class="shot-solo rounded-[22px]" />
               </figure>
             )}
             <div class="w-[62%] max-w-[300px] sm:w-[28%]">
@@ -71,7 +71,7 @@ const phone = d.cover?.kind === 'phone';
             </div>
             {d.gallery?.[1] && (
               <figure class="mt-12 hidden w-[24%] max-w-[260px] overflow-hidden rounded-[28px] border border-line bg-surface p-1.5 shadow-(--shadow) sm:block">
-                <Image src={d.gallery[1].src} alt={d.gallery[1].alt} widths={[320, 480, 720]} sizes="260px" class="rounded-[22px]" />
+                <Image src={d.gallery[1].src} alt={d.gallery[1].alt} widths={[320, 480, 720]} sizes="260px" class="shot-solo rounded-[22px]" />
               </figure>
             )}
           </>
