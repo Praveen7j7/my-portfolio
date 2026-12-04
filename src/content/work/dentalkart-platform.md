@@ -50,7 +50,8 @@ When a customer returned an item for a replacement or a repair, the new shipment
 - **System-created re-ship orders.** Approving a replacement or repair now creates the outgoing order automatically, linked to the return. A hidden cart keeps tax, pricing and stock rules identical to a normal purchase.
 - **The right place for every order.** Re-ship orders are filtered out of the customer's order lists and shown on the return tracking page, and the admin redispatch screen shows each system order id once.
 - **Fair assignment.** New return requests are shared out among available agents on a five-minute schedule, so no request waits for someone to pick it up.
-- **Refunds you can see.** Refund status now comes from the payment gateway's webhook, and the admin reimbursement screen can filter by it and show the gateway's refund id.
+- **Refunds that start at once, and that you can see.** A refund is sent to the payment gateway as soon as an agent approves it, for prepaid and cash-on-delivery orders. Its status then comes from the gateway's webhook, and the admin reimbursement screen can filter by it and show the gateway's refund id.
+- **One refund per return.** The same return cannot be refunded twice, and a customer cannot raise a second request for an item that has already been refunded.
 - **Safe tracking links.** A shared tracking link opens the shipment with addresses, phone numbers and product images locked unless the owner is signed in.
 - **Smaller fixes that customers feel.** WhatsApp confirmation when a delivery reattempt is requested, a redesigned order-cancelled email, a returnable-quantity fix for kit orders, and back buttons that retrace the visitor's path.
 

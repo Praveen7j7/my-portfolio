@@ -40,7 +40,8 @@ export const experience: Job[] = [
     summary: 'Dentalkart is an online store for dental products and equipment, used by dentists and clinics across India. Its platform is NestJS microservices behind KrakenD gateways.',
     points: [
       'Automated return, replacement and repair orders end to end across seven services, from the website and admin panel to the order and cart services.',
-      'Built fair auto-assignment of return requests to support agents, and refund status tracking from payment-gateway webhooks.',
+      'Built fair auto-assignment of return requests to support agents, refunds that start the moment an agent approves them for prepaid and cash-on-delivery orders, and live refund status from the webhooks of two payment gateways.',
+      'Blocked duplicate refunds and repeat return requests for an item already refunded, and moved admin shipment tracking from a third-party API to the in-house carrier service.',
       'Built the logistics case screen: a shipment journey from order to delivery, a location check on failed delivery attempts, and the customer’s support conversations beside the case.',
       'Added click-to-call with Zoho Voice to returns and refunds, with call logs matched by webhook and a scheduled reconcile, and recordings behind login.',
       'Moved service credentials from browser code to the API gateways, and made shipment tracking links safe to share with private details locked.',
