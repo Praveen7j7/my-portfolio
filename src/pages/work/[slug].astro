@@ -90,7 +90,7 @@ const phone = d.cover?.kind === 'phone';
     {!d.cover && d.flow && (
       <div class="wrap">
         <div class="grid gap-8 rounded-(--radius) border border-line bg-bg-2/70 p-6 sm:p-10 lg:grid-cols-12">
-          <div class="lg:col-span-4">
+          <div class="lg:col-span-4 lg:self-center">
             <h2 class="text-sm font-medium text-faint">The journey</h2>
             <p class="mt-2 text-2xl font-semibold leading-snug tracking-[-0.02em]">{d.flowTitle}</p>
           </div>
@@ -102,10 +102,10 @@ const phone = d.cover?.kind === 'phone';
     <section aria-label="Results" class="wrap mt-16">
       <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-(--radius) border border-line bg-line md:grid-cols-4">
         {d.metrics.map((m, i) => (
-          <div data-reveal style={`--i:${i}`} class="bg-surface p-5 sm:p-6">
+          <div data-reveal style={`--i:${i}`} class="bg-surface p-5 text-center sm:p-6">
             <dt class="sr-only">{m.label}</dt>
             <dd class="font-mono text-2xl font-medium tracking-tight sm:text-3xl">{m.value}</dd>
-            <dd class="mt-1.5 text-sm leading-snug text-muted">{m.label}</dd>
+            <dd class="mx-auto mt-1.5 max-w-[26ch] text-sm leading-snug text-balance text-muted">{m.label}</dd>
           </div>
         ))}
       </dl>

@@ -318,6 +318,24 @@ function hero3d(signal: AbortSignal) {
   else window.setTimeout(start, 600);
 }
 
+/* ---------- Step lists: end the connecting line at the last circle ---------- */
+function flowLines(signal: AbortSignal) {
+  document.querySelectorAll<HTMLElement>('[data-flow]').forEach((list) => {
+    const items = list.querySelectorAll<HTMLElement>(':scope > li');
+    const circle = items[items.length - 1]?.querySelector<HTMLElement>('span');
+    if (!circle) return;
+    const measure = () => {
+      const l = list.getBoundingClientRect();
+      const c = circle.getBoundingClientRect();
+      if (l.height) list.style.setProperty('--flow-end', `${Math.round(l.bottom - (c.top + c.height / 2))}px`);
+    };
+    measure();
+    const watch = new ResizeObserver(measure);
+    watch.observe(list);
+    signal.addEventListener('abort', () => watch.disconnect());
+  });
+}
+
 /* ---------- Shipment journey on the logistics card ---------- */
 function journey(signal: AbortSignal) {
   document.querySelectorAll<HTMLElement>('[data-journey]').forEach((root) => {
@@ -399,6 +417,7 @@ export function initPage() {
   heroGlow(signal);
   hero3d(signal);
   journey(signal);
+  flowLines(signal);
 
   if (!globalBound) {
     globalBound = true;

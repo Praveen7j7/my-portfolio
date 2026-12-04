@@ -50,14 +50,14 @@ const facts = [
             </div>
           ))}
         </dl>
-        <figure data-reveal style="--i:3" class="group overflow-hidden rounded-(--radius) border border-line bg-surface">
-          <div class="overflow-hidden">
+        <figure data-reveal style="--i:3" class="group flex flex-col overflow-hidden rounded-(--radius) border border-line bg-surface">
+          <div class="relative min-h-60 flex-1 overflow-hidden">
             <Image
               src={office}
               alt="Praveen at the Exotel office reception"
               widths={[360, 540, 720]}
               sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 100vw"
-              class="aspect-[4/3] w-full object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.04]"
+              class="absolute inset-0 size-full object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.04]"
             />
           </div>
           <figcaption class="px-5 py-4 text-sm text-muted">At Exotel, where I integrated SMS, voice and IVR for enterprise clients.</figcaption>

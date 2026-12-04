@@ -6,7 +6,7 @@ interface Props {
 }
 const { steps, compact = false } = Astro.props;
 ---
-<ol class="flow relative grid" style={`--n:${steps.length}`} aria-label="How the journey moves through each system">
+<ol class="flow relative grid" data-flow style={`--n:${steps.length}`} aria-label="How the journey moves through each system">
   <span class="line" aria-hidden="true"><span class="pulse"></span></span>
   {steps.map((s, i) => (
     <li class:list={['relative grid grid-cols-[2.25rem_1fr] items-start gap-3', compact ? 'py-2' : 'py-3']}>
@@ -24,7 +24,8 @@ const { steps, compact = false } = Astro.props;
     position: absolute;
     left: calc(1.125rem - 0.5px);
     top: 1.75rem;
-    bottom: 1.75rem;
+    /* Ends at the last step's circle. page.ts sets --flow-end to the exact distance; this is the fallback. */
+    bottom: var(--flow-end, 3.6rem);
     width: 1px;
     background: var(--line-strong);
     overflow: hidden;
