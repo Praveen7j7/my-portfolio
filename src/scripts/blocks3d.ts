@@ -52,11 +52,11 @@ export function mount(canvas: HTMLCanvasElement, signal: AbortSignal) {
     const get = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
     const dark = document.documentElement.dataset.theme === 'dark';
     fill.color.set(dark ? '#24272b' : get('--surface', '#ffffff'));
-    fillAccent.color.set(dark ? get('--accent', '#c4ef4a') : '#a6dc12');
-    line.color.set(dark ? '#4a4e54' : '#727a83');
-    lineAccent.color.set(dark ? '#c4ef4a' : '#5d7d0e');
+    fillAccent.color.set(dark ? get('--accent', '#c4ef4a') : '#bfec3e');
+    line.color.set(dark ? '#4a4e54' : '#8a9199');
+    lineAccent.color.set(dark ? '#c4ef4a' : '#7fa317');
     // Less fill light on the pale theme, so the side faces shade and each slab reads as a solid.
-    ambient.intensity = dark ? 1.7 : 1.15;
+    ambient.intensity = dark ? 1.7 : 1.4;
   };
   paint();
   const themeWatch = new MutationObserver(paint);
