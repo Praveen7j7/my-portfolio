@@ -256,7 +256,8 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* The site-wide 3D layer. Fixed behind everything, faded in once the first frame is drawn. */
+/* The site-wide 3D layer: section markers in the page margins. Fixed behind everything,
+   faded in once the first frame is drawn. */
 .blocks3d {
   position: fixed;
   inset: 0 0 auto 0;
@@ -265,11 +266,9 @@
   z-index: -1;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 1.6s ease;
+  transition: opacity 1.2s ease;
 }
-.blocks3d[data-ready] { opacity: 0.7; }
-/* Phones have no side gutters, so the blocks pass behind text there: keep them fainter. */
-@media (max-width: 700px) { .blocks3d[data-ready] { opacity: 0.4; } }
+.blocks3d[data-ready] { opacity: 1; }
 @media print { .blocks3d { display: none; } }
 
 /* Screenshot pair: shows the light or dark capture to match the theme.
