@@ -66,25 +66,4 @@ export const archive: ArchiveItem[] = [
     group: 'Open source',
     href: 'https://ai-driven-ecommerce-website.vercel.app/',
   },
-  {
-    title: 'Stock market prediction',
-    blurb: 'Time-series forecasting of stock prices with regression and LSTM models.',
-    tags: ['Python', 'ML'],
-    group: 'Open source',
-    href: 'https://github.com/Praveen7j7/StockMarketPrediction',
-  },
-  {
-    title: 'User dashboard portal',
-    blurb: 'A user management dashboard built as a take-home assignment.',
-    tags: ['React', 'JavaScript'],
-    group: 'Open source',
-    href: 'https://github.com/Praveen7j7/TacniqueAssignment-UserDashboardPortal-',
-  },
-  {
-    title: 'DSA practice',
-    blurb: 'Data structures and algorithms worked through in C++.',
-    tags: ['C++', 'Algorithms'],
-    group: 'Open source',
-    href: 'https://github.com/Praveen7j7/dsaRevision',
-  },
 ];

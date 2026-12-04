@@ -22,6 +22,9 @@ export type Job = {
   role: string;
   when: string;
   where: string;
+  // Company website, and a logo file name in src/assets/logos (without .svg). No logo shows initials.
+  url?: string;
+  logo?: string;
   summary: string;
   points: string[];
 };
@@ -32,7 +35,9 @@ export const experience: Job[] = [
     role: 'Software Engineer',
     when: 'Jul 2026 to now', // CONFIRM start month
     where: 'New Delhi',
-    summary: 'E‑commerce platform for dental supplies, built as NestJS microservices behind KrakenD gateways.',
+    url: 'https://www.dentalkart.com',
+    logo: 'dentalkart',
+    summary: 'Dentalkart is an online store for dental products and equipment, used by dentists and clinics across India. Its platform is NestJS microservices behind KrakenD gateways.',
     points: [
       'Automated return, replacement and repair orders end to end across seven services, from the website and admin panel to the order and cart services.',
       'Built fair auto-assignment of return requests to support agents, and refund status tracking from payment-gateway webhooks.',
@@ -48,7 +53,9 @@ export const experience: Job[] = [
     role: 'Integration and Customization Engineer',
     when: 'Sep 2025 to May 2026',
     where: 'Gurugram',
-    summary: 'Cloud communications platform: SMS, voice and OTP APIs for enterprise customers.',
+    url: 'https://exotel.com',
+    logo: 'exotel',
+    summary: 'Exotel is a cloud communications company that provides SMS, voice and OTP APIs to enterprise customers.',
     points: [
       'Integrated SMS, voice and OTP APIs into client applications and CRMs, and built CRM integrations and dashboards in PHP and React.',
       'Built and customised IVR flows, auto-dialers, voice blasts and click-to-call modules for call automation at scale.',
@@ -61,7 +68,8 @@ export const experience: Job[] = [
     role: 'Software Development Engineer Intern',
     when: 'Mar 2025 to Aug 2025',
     where: 'Gurugram',
-    summary: 'Hiring and interview-preparation platform.',
+    url: 'https://itjobxs.com',
+    summary: 'ITJOBXS is a hiring and interview-preparation platform.',
     points: [
       'Added authentication and verification workflows with reCAPTCHA that cut spam sign-ups.',
       'Built an end-to-end MERN e‑commerce application: frontend, backend APIs and database design.',

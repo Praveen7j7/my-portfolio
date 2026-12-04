@@ -1,6 +1,11 @@
 ---
 import Icon from './Icon.astro';
 import { experience, education, recognition, profile } from '../data/profile';
+
+// Company logos, shown on a white tile so they read the same in light and dark.
+const logos = import.meta.glob<string>('../assets/logos/*.svg', { eager: true, query: '?url', import: 'default' });
+const logoOf = (name?: string) => (name ? logos[`../assets/logos/${name}.svg`] : undefined);
+const initials = (org: string) => org.slice(0, 2).toUpperCase();
 ---
 <section id="experience" class="cv wrap scroll-mt-20 py-24 md:py-32" aria-labelledby="exp-h">
   <h2 id="exp-h" data-reveal class="text-4xl font-semibold leading-[1.05] tracking-[-0.03em] md:text-5xl">Experience</h2>
@@ -13,9 +18,18 @@ import { experience, education, recognition, profile } from '../data/profile';
           <p class="mt-1 hidden text-sm text-faint md:block">{job.where}</p>
         </div>
         <div class="md:col-span-3 md:pl-10">
-          <h3 class="text-xl font-semibold tracking-[-0.015em]">{job.role}</h3>
-          <p class="text-muted">{job.org}<span class="md:hidden">, {job.where}</span></p>
-          <p class="mt-3 max-w-[62ch] leading-relaxed text-ink/90">{job.summary}</p>
+          <div class="flex items-center gap-4">
+            <span class="grid size-12 shrink-0 place-items-center overflow-hidden rounded-[10px] border border-line bg-white p-1.5 font-mono text-sm font-semibold text-[#121416]">
+              {logoOf(job.logo) ? <img src={logoOf(job.logo)} alt={`${job.org} logo`} width="36" height="36" loading="lazy" class="max-h-full max-w-full object-contain" /> : <span aria-hidden="true">{initials(job.org)}</span>}
+            </span>
+            <div class="min-w-0">
+              <h3 class="text-xl font-semibold tracking-[-0.015em]">{job.role}</h3>
+              <p class="text-muted">
+                {job.url ? <a class="link-u hover:text-ink" href={job.url} target="_blank" rel="noopener">{job.org}</a> : job.org}<span class="md:hidden">, {job.where}</span>
+              </p>
+            </div>
+          </div>
+          <p class="mt-4 max-w-[62ch] leading-relaxed text-ink/90">{job.summary}</p>
           <ul class="mt-4 grid max-w-[62ch] gap-2">
             {job.points.map((pt) => (
               <li class="relative pl-5 leading-relaxed text-muted before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-2.5 before:bg-accent-text">{pt}</li>
