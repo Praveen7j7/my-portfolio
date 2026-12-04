@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Shot from '../../components/Shot.astro';
 import Flow from '../../components/Flow.astro';
+import ConsoleMock from '../../components/ConsoleMock.astro';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -80,12 +81,18 @@ const phone = d.cover?.kind === 'phone';
       </div>
     )}
 
+    {d.mock === 'console' && (
+      <div class="wrap mb-5">
+        <ConsoleMock />
+      </div>
+    )}
+
     {!d.cover && d.flow && (
       <div class="wrap">
         <div class="grid gap-8 rounded-(--radius) border border-line bg-bg-2/70 p-6 sm:p-10 lg:grid-cols-12">
           <div class="lg:col-span-4">
             <h2 class="text-sm font-medium text-faint">The journey</h2>
-            <p class="mt-2 text-2xl font-semibold leading-snug tracking-[-0.02em]">One request across the platform, with no manual step.</p>
+            <p class="mt-2 text-2xl font-semibold leading-snug tracking-[-0.02em]">{d.flowTitle}</p>
           </div>
           <div class="lg:col-span-8"><Flow steps={d.flow} /></div>
         </div>

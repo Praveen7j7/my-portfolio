@@ -17,6 +17,8 @@ metrics:
     label: reconcile cycle that catches calls a webhook missed
   - value: '3'
     label: indexes added online, with no table lock, to fix a page that never loaded
+mock: console
+flowTitle: One shipment, from the order to the agent's call.
 flow:
   - system: Order
     step: The order is placed and the clock starts on the case.

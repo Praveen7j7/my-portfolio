@@ -30,6 +30,10 @@ const work = defineCollection({
       flow: z
         .array(z.object({ system: z.string(), step: z.string() }))
         .optional(),
+      // Heading shown beside the flow.
+      flowTitle: z.string().default('One request across the platform, with no manual step.'),
+      // A drawn screen with sample values, for work whose real screens cannot be shown.
+      mock: z.enum(['console']).optional(),
       architecture: z
         .array(z.object({ name: z.string(), detail: z.string() }))
         .optional(),
