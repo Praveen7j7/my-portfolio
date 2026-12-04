@@ -17,15 +17,17 @@ export const skillGroups: Group[] = [
         { where: 'Handbook', what: 'The static site build, cross-reference linker and checks.' },
       ] },
       { key: 'ts', label: 'TypeScript', icon: 'typescript', uses: [
-        { where: 'Dentalkart', what: 'Every backend service, and KB extractors built on the TypeScript compiler API.' },
+        { where: 'Dentalkart', what: 'Every backend service I work in, plus the admin panel and the storefront.' },
         { where: 'IYF Ops', what: 'Pure domain rules, services and routes, fully typed.' },
       ] },
       { key: 'apis', label: 'REST APIs and webhooks', uses: [
         { where: 'Exotel', what: 'SMS, voice and OTP APIs integrated into client apps and CRMs, with webhook events.' },
         { where: 'Dentalkart', what: 'Refund status driven by the payment gateway’s webhook.' },
+        { where: 'Dentalkart', what: 'Call logs from Zoho Voice webhooks, with a scheduled reconcile for any that are missed.' },
       ] },
       { key: 'sql', label: 'SQL and data modelling', icon: 'mysql', uses: [
         { where: 'Dentalkart', what: 'MySQL schemas per service; new tables added alongside, behind switches.' },
+        { where: 'Dentalkart', what: 'Grouped queries and three online indexes that fixed an admin list reading the whole table.' },
         { where: 'Sadhana Record', what: 'D1 (SQLite) system of record with 77 migrations and audited query plans.' },
         { where: 'ShrinkURL', what: 'PostgreSQL through Drizzle ORM.' },
       ] },
@@ -42,6 +44,7 @@ export const skillGroups: Group[] = [
     skills: [
       { key: 'react', label: 'React and Next.js', icon: 'react', uses: [
         { where: 'Dentalkart', what: 'Storefront return and tracking pages, admin redispatch and refund screens.' },
+        { where: 'Dentalkart', what: 'Logistics case screen with a live shipment journey and a failed-delivery distance check.' },
         { where: 'Exotel', what: 'Client dashboards in React.' },
         { where: 'Projects', what: 'Voice-enabled store, realtime video chat and ShrinkURL.' },
       ] },
@@ -71,17 +74,23 @@ export const skillGroups: Group[] = [
       ] },
       { key: 'krakend', label: 'API gateways', icon: 'krakend', uses: [
         { where: 'Dentalkart', what: 'KrakenD routes and permissions for returns, order tracking and admin tools.' },
+        { where: 'Dentalkart', what: 'Service credentials added at the gateway, so none are sent from browser code.' },
+      ] },
+      { key: 'logs', label: 'Logging and monitoring', uses: [
+        { where: 'Dentalkart', what: 'One structured log line per request, with phone numbers, emails and free text masked.' },
+        { where: 'Sadhana Record', what: 'A release gate that compares the build with live before shipping.' },
       ] },
       { key: 'linux', label: 'Linux, Nginx, Docker', icon: 'docker', uses: [
         { where: 'Exotel', what: 'Linux and Nginx deployments and production support through go-live.' },
         { where: 'ShrinkURL', what: 'Containerised backend for portable deploys.' },
       ] },
       { key: 'ci', label: 'CI/CD', icon: 'gitlab', uses: [
-        { where: 'Dentalkart KB', what: 'GitLab pipeline with secret detection, SAST and preview builds.' },
+        { where: 'This site', what: 'GitHub Actions builds and publishes it on every push.' },
         { where: 'Sadhana Record', what: 'A release gate that compares the build with live before shipping.' },
       ] },
       { key: 'voice', label: 'Telephony and IVR', uses: [
         { where: 'Exotel', what: 'IVR flows, auto-dialers, voice blasts and click-to-call for enterprise clients.' },
+        { where: 'Dentalkart', what: 'Click-to-call with Zoho Voice on returns and refunds, with recordings behind login.' },
       ] },
     ],
   },

@@ -23,6 +23,8 @@ npm run preview   # serves dist/
 | Case studies (one Markdown file each) | `src/content/work/*.md` |
 | Skills and where each was used | `src/data/skills.ts` |
 | "More work" list | `src/data/archive.ts` |
+| "What I can help with" cards | `src/components/Services.astro` |
+| Résumé page (prints to a 2-page PDF, built from the files above) | `src/pages/resume.astro` |
 | Photos and screenshots | `src/assets/` |
 | Colours, fonts, spacing | `src/styles/global.css` |
 

@@ -7,9 +7,7 @@ role: Software engineer. Design review, backend changes in five services, gatewa
 year: '2026'
 context: Dentalkart
 stack: [NestJS, TypeScript, MySQL, KrakenD, Next.js, React, Razorpay webhooks, GitLab CI]
-links:
-  - label: Read the engineering KB
-    href: https://praveenjha.gitlab.io/dentalkartkb/
+links: []
 metrics:
   - value: '7'
     label: services changed in step for one feature
@@ -58,7 +56,7 @@ When a customer returned an item for a replacement or a repair, the new shipment
 
 ## Decisions that mattered
 
-**Design review before code.** Before changing anything I wrote a cross-service blueprint: every repository read at its production commit, every claim labelled verified, partly verified, unverified or proposed, and the open decisions listed for review. Implementation started only after those decisions were agreed.
+**Design review before code.** Before changing anything I wrote a cross-service design: every service read at its production commit, every claim labelled verified, partly verified, unverified or proposed, and the open decisions listed for review. Implementation started only after those decisions were agreed.
 
 **Additive and switchable.** Every change is new code or a guarded addition. Each automation has its own switch, and switching it off returns that step to the manual process exactly as it was, so the rollout carried no risk to existing returns, refunds or checkout.
 

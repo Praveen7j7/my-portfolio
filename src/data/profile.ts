@@ -36,8 +36,11 @@ export const experience: Job[] = [
     points: [
       'Automated return, replacement and repair orders end to end across seven services, from the website and admin panel to the order and cart services.',
       'Built fair auto-assignment of return requests to support agents, and refund status tracking from payment-gateway webhooks.',
-      'Made shipment tracking links safe to share, with private details locked, and added WhatsApp confirmation for delivery reattempts.',
-      'Wrote the engineering knowledge base from source code, and the cross-service blueprint the return work was reviewed against.',
+      'Built the logistics case screen: a shipment journey from order to delivery, a location check on failed delivery attempts, and the customer’s support conversations beside the case.',
+      'Added click-to-call with Zoho Voice to returns and refunds, with call logs matched by webhook and a scheduled reconcile, and recordings behind login.',
+      'Moved service credentials from browser code to the API gateways, and made shipment tracking links safe to share with private details locked.',
+      'Fixed an admin page that never loaded by replacing full-table scans with grouped queries and online indexes, and added structured request logs with personal details masked.',
+      'Took 45+ tickets to production across the storefront, the admin panel, two API gateways and six backend services.',
     ],
   },
   {

@@ -1,0 +1,133 @@
+---
+// A one-document résumé built from the same data as the site. Prints cleanly to PDF.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { profile, experience, education, recognition } from '../data/profile';
+import { skillGroups } from '../data/skills';
+import { url } from '../lib/url';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const site = new URL(url('/'), Astro.site).toString();
+const short = (href: string) => href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const contacts = [
+  { label: profile.email, href: `mailto:${profile.email}` },
+  { label: short(site), href: site },
+  { label: short(profile.links.linkedin), href: profile.links.linkedin },
+  { label: short(profile.links.github), href: profile.links.github },
+  { label: short(profile.links.gitlab), href: profile.links.gitlab },
+];
+---
+<Base title="Résumé" description={`Résumé of ${profile.name}, ${profile.role.toLowerCase()} (${profile.focus}).`}>
+  <div class="resume wrap max-w-[860px] py-10 md:py-14">
+    <div class="no-print mb-10 flex flex-wrap items-center justify-between gap-3">
+      <a href={url('/')} class="group inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
+        <Icon name="arrow-left" size={16} class="transition-transform duration-500 ease-out-expo group-hover:-translate-x-1" /> Portfolio
+      </a>
+      <button type="button" class="btn btn-primary" onclick="window.print()">Print or save as PDF</button>
+    </div>
+
+    <header class="border-b border-line pb-6">
+      <h1 class="text-4xl font-semibold tracking-[-0.03em]">{profile.name}</h1>
+      <p class="mt-1 text-lg text-muted">{profile.role}, {profile.focus}. {profile.location}.</p>
+      <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        {contacts.map((c) => <li><a class="link-u text-ink" href={c.href}>{c.label}</a></li>)}
+      </ul>
+    </header>
+
+    <section class="mt-8" aria-labelledby="r-exp">
+      <h2 id="r-exp" class="r-h">Experience</h2>
+      {experience.map((job) => (
+        <div class="r-item mt-5">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h3 class="font-semibold">{job.role}, {job.org}</h3>
+            <p class="font-mono text-sm text-faint">{job.when}, {job.where}</p>
+          </div>
+          <p class="mt-1 text-sm text-muted">{job.summary}</p>
+          <ul class="mt-2 grid gap-1.5 text-[0.94rem] leading-relaxed">
+            {job.points.map((pt) => <li class="r-li">{pt}</li>)}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section class="mt-8" aria-labelledby="r-work">
+      <h2 id="r-work" class="r-h">Selected work</h2>
+      <ul class="mt-4 grid gap-3 text-[0.94rem] leading-relaxed">
+        {work.map((w) => (
+          <li class="r-item">
+            <a class="link-u font-semibold text-ink" href={new URL(url(`/work/${w.id}/`), Astro.site).toString()}>{w.data.title}</a>
+            <span class="text-faint"> ({w.data.context})</span>
+            <span class="text-muted">. {w.data.tagline}</span>
+            <span class="block font-mono text-xs text-faint">{w.data.stack.slice(0, 6).join(' / ')}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-8" aria-labelledby="r-skills">
+      <h2 id="r-skills" class="r-h">Skills</h2>
+      <dl class="mt-4 grid gap-2 text-[0.94rem] leading-relaxed">
+        {skillGroups.map((g) => (
+          <div class="grid gap-x-4 sm:grid-cols-[7rem_1fr]">
+            <dt class="font-semibold">{g.name}</dt>
+            <dd class="text-muted">{g.skills.map((s) => s.label).join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="mt-8" aria-labelledby="r-edu">
+      <h2 id="r-edu" class="r-h">Education and recognition</h2>
+      <ul class="mt-4 grid gap-1.5 text-[0.94rem] leading-relaxed">
+        <li class="r-li">{education.degree}, {education.school}, {education.when}.</li>
+        {recognition.map((r) => <li class="r-li">{r.value}: {r.label}.</li>)}
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .r-h {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+    color: var(--accent-text);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.4rem;
+  }
+  .r-li {
+    position: relative;
+    padding-left: 1rem;
+    color: var(--muted);
+  }
+  .r-li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 0.4rem;
+    height: 1px;
+    background: currentColor;
+  }
+  .r-item { break-inside: avoid; }
+</style>
+
+<style is:global>
+  @media print {
+    @page { margin: 12mm 14mm; }
+    :root, :root[data-theme='dark'] {
+      --bg: #fff; --bg-2: #fff; --surface: #fff;
+      --text: #111; --muted: #333; --faint: #555;
+      --line: #ccc; --line-strong: #999; --accent-text: #111;
+      color-scheme: light;
+    }
+    html { font-size: 12.5px; }
+    body { background: #fff; color: #111; }
+    .resume section { margin-top: 1.1rem !important; }
+    .resume .r-item { margin-top: 0.7rem; }
+    header[data-nav], footer, .grain, .no-print, [data-palette], [data-toast] { display: none !important; }
+    .resume { padding: 0 !important; max-width: none !important; }
+    .resume a { color: inherit; background-image: none; }
+  }
+</style>
