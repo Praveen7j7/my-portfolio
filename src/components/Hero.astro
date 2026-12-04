@@ -42,6 +42,11 @@ const words = 'From the database to the screen.'.split(' ');
         <a href={url('/#work')} class="btn btn-primary" data-magnetic>View work <Icon name="arrow-down" size={16} /></a>
         <a href={`mailto:${profile.email}`} class="btn btn-ghost"><Icon name="envelope-simple" size={18} /> Email me</a>
       </div>
+      <ul class="rise quick mt-6 flex flex-wrap items-center gap-x-3.5 gap-y-2 font-mono text-[12px] min-[380px]:gap-x-6 min-[380px]:text-[13px] text-muted" style="--i:8">
+        <li><a href={url('/Praveen-Jha-Resume.pdf')} download><Icon name="file-pdf" size={16} /> Résumé (PDF)</a></li>
+        <li><a href={profile.links.github} target="_blank" rel="noopener"><Icon name="github-logo" size={16} /> GitHub</a></li>
+        <li><a href={profile.links.linkedin} target="_blank" rel="noopener"><Icon name="linkedin-logo" size={16} /> LinkedIn</a></li>
+      </ul>
     </div>
 
     <!-- Desktop: the interactive stack map. -->
@@ -74,6 +79,15 @@ const words = 'From the database to the screen.'.split(' ');
     mask-image: linear-gradient(to bottom, transparent 30%, #000 68%, #000 86%, transparent 100%);
   }
   .hero3d[data-ready] { opacity: 1; }
+  .quick a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-block: 0.35rem;
+    text-underline-offset: 4px;
+    transition: color 0.2s ease;
+  }
+  .quick a:hover { color: var(--text); text-decoration: underline; }
   @media (prefers-reduced-motion: no-preference) {
     .word {
       animation: word-up 1s var(--ease-out-expo) both;
