@@ -35,6 +35,45 @@ const initials = (org: string) => org.slice(0, 2).toUpperCase();
               <li class="relative pl-5 leading-relaxed text-muted before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-2.5 before:bg-accent-text">{pt}</li>
             ))}
           </ul>
+          {job.activity && (() => {
+            const a = job.activity;
+            const max = Math.max(...a.months.map((x) => x.n));
+            const peak = a.months.find((x) => x.n === max);
+            return (
+              <figure class="mt-8 max-w-[62ch] rounded-(--radius) border border-line bg-surface p-5 sm:p-6">
+                <figcaption class="flex flex-wrap items-baseline justify-between gap-2">
+                  <span class="text-sm font-medium">GitLab activity at {job.org}</span>
+                  <span class="font-mono text-xs text-faint">Jul to Dec 2026</span>
+                </figcaption>
+                <dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+                  {a.stats.map((st) => (
+                    <div>
+                      <dt class="sr-only">{st.label}</dt>
+                      <dd class="font-mono text-2xl font-medium tracking-tight">{st.value}</dd>
+                      <dd class="mt-0.5 text-[13px] leading-snug text-muted">{st.label}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <!-- One series, so no legend. Each bar shows its count on hover or focus; the peak is labelled. -->
+                <div class="activity mt-6 grid h-28 grid-cols-6 items-end gap-2 border-b border-line-strong" aria-hidden="true">
+                  {a.months.map((x) => (
+                    <div class="bar relative flex h-full flex-col justify-end" tabindex="-1">
+                      <span class:list={['tip absolute left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[11px] text-ink', x !== peak && 'opacity-0']} style={`bottom: calc(${(x.n / max) * 100}% + 4px)`}>{x.n}{x.partial ? ' so far' : ''}</span>
+                      <span class:list={['block rounded-t-[4px] bg-accent', x.partial && 'opacity-60']} style={`height: ${Math.max((x.n / max) * 100, 2)}%`}></span>
+                    </div>
+                  ))}
+                </div>
+                <div class="mt-1.5 grid grid-cols-6 gap-2 text-center font-mono text-[11px] text-faint" aria-hidden="true">
+                  {a.months.map((x) => <span>{x.m}</span>)}
+                </div>
+                <table class="sr-only">
+                  <caption>Commits per month</caption>
+                  <tbody>{a.months.map((x) => <tr><th scope="row">{x.m} 2026</th><td>{x.n}{x.partial ? ' (to 11 Dec)' : ''}</td></tr>)}</tbody>
+                </table>
+                <p class="mt-4 text-[13px] leading-relaxed text-faint">{a.note}</p>
+              </figure>
+            );
+          })()}
         </div>
       </li>
     ))}
@@ -60,3 +99,8 @@ const initials = (org: string) => org.slice(0, 2).toUpperCase();
     ))}
   </div>
 </section>
+
+<style>
+  .activity .bar:hover .tip { opacity: 1; }
+  .activity .tip { transition: opacity 0.2s; pointer-events: none; }
+</style>

@@ -15,6 +15,8 @@ const preacher = byId['preacher-library'];
 const planner = byId['six-s-planner'];
 const dk = byId['dentalkart-platform'];
 const ops = byId['dentalkart-ops'];
+const wa = byId['whatsapp-meta-direct'];
+const hard = byId['dentalkart-hardening'];
 
 // Sample values for the logistics card. The real screen holds customer data.
 const journey = [
@@ -84,16 +86,16 @@ const journey = [
   <!-- Second featured: professional work, mirrored so it does not repeat the first layout. -->
   <article class="spot group relative mt-5 grid overflow-hidden rounded-(--radius) border border-line bg-surface lg:grid-cols-12" data-reveal>
     <div class="order-2 flex flex-col justify-center border-t border-line bg-bg-2/70 p-6 sm:p-8 lg:order-1 lg:col-span-6 lg:border-r lg:border-t-0">
-      <Flow steps={dk.data.flow ?? []} compact />
+      <Flow steps={wa.data.flow ?? []} compact />
     </div>
     <div class="order-1 flex flex-col justify-center p-6 sm:p-10 lg:order-2 lg:col-span-6">
-      <p class="text-sm text-faint">{dk.data.context}, {dk.data.year}</p>
+      <p class="text-sm text-faint">{wa.data.context}, {wa.data.year}</p>
       <h3 class="mt-2 text-3xl font-semibold tracking-[-0.025em] md:text-4xl">
-        <a href={url(`/work/${dk.id}/`)} class="after:absolute after:inset-0 after:z-[2] focus-visible:outline-none">{dk.data.title}</a>
+        <a href={url(`/work/${wa.id}/`)} class="after:absolute after:inset-0 after:z-[2] focus-visible:outline-none">{wa.data.title}</a>
       </h3>
-      <p class="mt-4 max-w-[46ch] text-lg leading-relaxed text-muted">{dk.data.tagline}</p>
+      <p class="mt-4 max-w-[46ch] text-lg leading-relaxed text-muted">{wa.data.tagline}</p>
       <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-6">
-        {dk.data.metrics.map((m) => (
+        {wa.data.metrics.map((m) => (
           <div>
             <dt class="sr-only">{m.label}</dt>
             <dd class="font-mono text-2xl font-medium tracking-tight">{m.value}</dd>
@@ -102,7 +104,7 @@ const journey = [
         ))}
       </dl>
       <div class="flex flex-wrap gap-2 pt-10">
-        {dk.data.stack.slice(0, 5).map((s) => <span class="chip">{s}</span>)}
+        {wa.data.stack.slice(0, 5).map((s) => <span class="chip">{s}</span>)}
       </div>
       <p class="mt-8 inline-flex items-center gap-2 text-sm font-medium text-accent-text">
         Read the case study
@@ -110,6 +112,52 @@ const journey = [
       </p>
     </div>
   </article>
+
+  <!-- Two more Dentalkart case studies: the returns journey drawn as a flow, and the hardening work as numbers. -->
+  <div class="mt-5 grid gap-5 lg:grid-cols-3">
+    <article class="spot group relative grid overflow-hidden rounded-(--radius) border border-line bg-surface lg:col-span-2 md:grid-cols-2" data-reveal>
+      <div class="flex flex-col p-6 sm:p-8">
+        <p class="text-sm text-faint">{dk.data.context}</p>
+        <h3 class="mt-1.5 text-2xl font-semibold tracking-[-0.02em]">
+          <a href={url(`/work/${dk.id}/`)} class="after:absolute after:inset-0 after:z-[2] focus-visible:outline-none">{dk.data.title}</a>
+        </h3>
+        <p class="mt-3 max-w-[44ch] leading-relaxed text-muted">{dk.data.tagline}</p>
+        <dl class="mt-8 grid gap-y-6">
+          {dk.data.metrics.slice(0, 3).map((m) => (
+            <div>
+              <dt class="sr-only">{m.label}</dt>
+              <dd class="font-mono text-2xl font-medium tracking-tight">{m.value}</dd>
+              <dd class="mt-1 text-sm leading-snug text-muted">{m.label}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="mt-auto flex flex-wrap gap-2 pt-8">
+          {dk.data.stack.slice(0, 4).map((s) => <span class="chip">{s}</span>)}
+        </div>
+      </div>
+      <div class="flex flex-col justify-center border-t border-line bg-bg-2/70 p-6 sm:p-8 md:border-l md:border-t-0">
+        <Flow steps={dk.data.flow ?? []} compact />
+      </div>
+    </article>
+    <article class="spot group relative flex flex-col overflow-hidden rounded-(--radius) border border-line bg-surface" data-reveal style="--i:1">
+      <div class="p-6 sm:p-8">
+        <p class="text-sm text-faint">{hard.data.context}</p>
+        <h3 class="mt-1.5 text-2xl font-semibold tracking-[-0.02em]">
+          <a href={url(`/work/${hard.id}/`)} class="after:absolute after:inset-0 after:z-[2] focus-visible:outline-none">{hard.data.title}</a>
+        </h3>
+        <p class="mt-3 max-w-[52ch] leading-relaxed text-muted">{hard.data.tagline}</p>
+      </div>
+      <dl class="mx-6 mb-6 mt-auto grid grid-cols-2 gap-px overflow-hidden rounded-[12px] border border-line bg-line sm:mx-8 sm:mb-8">
+        {hard.data.metrics.map((m) => (
+          <div class="bg-bg-2 p-4">
+            <dt class="sr-only">{m.label}</dt>
+            <dd class="font-mono text-xl font-medium tracking-tight">{m.value}</dd>
+            <dd class="mt-1 text-[13px] leading-snug text-muted">{m.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </article>
+  </div>
 
   <!-- Four more case studies. Exactly four cells: wide + narrow, narrow + wide. -->
   <div class="mt-5 grid gap-5 lg:grid-cols-3">

@@ -1,9 +1,10 @@
 ---
 import Icon from './Icon.astro';
-import { archive } from '../data/archive';
+import { archive, shipped } from '../data/archive';
 import { profile } from '../data/profile';
 const filters = [
   { key: 'all', label: 'All' },
+  { key: 'At Dentalkart', label: 'At Dentalkart' },
   { key: 'Platforms and tools', label: 'Platforms and tools' },
   { key: 'Open source', label: 'Open source' },
 ];
@@ -42,6 +43,27 @@ const filters = [
         );
       })}
     </ul>
+    <details class="shipped group/d mt-5 rounded-(--radius) border border-line bg-surface">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-6 [&::-webkit-details-marker]:hidden">
+        <span>
+          <span class="block font-semibold tracking-[-0.01em]">Everything I took to production at Dentalkart</span>
+          <span class="mt-1 block text-sm text-muted">{shipped.reduce((n, g) => n + g.items.length, 0)} items from my Jira tickets, grouped by area</span>
+        </span>
+        <Icon name="caret-down" size={18} class="shrink-0 text-faint transition-transform duration-300 group-open/d:rotate-180" />
+      </summary>
+      <div class="grid gap-8 border-t border-line p-6 md:grid-cols-2 xl:grid-cols-3">
+        {shipped.map((g) => (
+          <div>
+            <h3 class="text-sm font-medium text-faint">{g.area} <span class="font-mono">({g.items.length})</span></h3>
+            <ul class="mt-3 grid gap-2">
+              {g.items.map((it) => (
+                <li class="relative pl-4 text-sm leading-relaxed text-muted before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2 before:bg-accent-text">{it}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </details>
     <p class="mt-6 text-sm text-muted">
       The full list is on <a class="link-u text-ink" href={profile.links.github} target="_blank" rel="noopener">GitHub</a> and <a class="link-u text-ink" href={profile.links.gitlab} target="_blank" rel="noopener">GitLab</a>.
     </p>

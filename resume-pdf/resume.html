@@ -54,12 +54,12 @@
         <div class="row"><span class="name">Software Engineer</span><span class="meta">Jun 2026 – Present</span></div>
         <div class="row"><span class="org"><a href="https://www.dentalkart.com">Dentalkart</a></span><span class="meta">New Delhi, India</span></div>
         <ul>
-          <li>Automated <b>return, replacement and repair orders end to end across seven services</b> (NestJS, MySQL, KrakenD, Next.js), from the website and admin panel to the cart and order services.</li>
-          <li>Built <b>fair auto-assignment</b> of return requests on a 5-minute cycle, <b>refunds that start on approval</b> (prepaid and COD) with live status from payment-gateway webhooks, and a guard against <b>duplicate refunds</b>.</li>
-          <li>Built the <b>logistics case screen</b>: one shipment journey from order to delivery, a location check that marks failed delivery attempts near or far from the address, and the customer's support conversations beside the case.</li>
-          <li>Added <b>click-to-call with Zoho Voice</b> to returns and refunds: call logs matched by webhook, a 30-minute reconcile for missed webhooks, and recordings served only to signed-in agents.</li>
-          <li>Fixed an admin page that never loaded by replacing full-table scans with <b>grouped queries and three online indexes</b>, and added structured request logs with personal details masked.</li>
-          <li>Took <b>45+ tickets to production</b> across the storefront, the admin panel, two API gateways and six backend services.</li>
+          <li>Replaced the outside WhatsApp chain (LimeChat → Karix → Meta) for <b>~74,000 order updates a week</b> with <b>direct Meta Cloud API sending</b> in the notification service, behind the existing <b>EventBridge → SQS → Lambda</b> path: per-event routing, retries by error code, a signed status webhook and 76 unit tests.</li>
+          <li>Automated <b>return, replacement and repair orders end to end across seven services</b> (NestJS, MySQL, KrakenD, Next.js), with fair auto-assignment, <b>refunds that start on approval</b> with live Razorpay/Cashfree webhook status, and a <b>duplicate-refund guard</b>.</li>
+          <li>Moved <b>16+ service keys out of browser code</b> into the KrakenD gateway (added by rule, only on routes that require login), closed a public endpoint that exposed customer details, and added a permission per logistics action.</li>
+          <li>Rebuilt return-service logging into <b>~226 structured events</b> traceable by order, return and refund, raised retention from <b>1 to 90 days</b>, and traced production incidents to root cause from CloudWatch.</li>
+          <li>Built the <b>logistics case screen</b> (shipment journey, failed-delivery location check, support conversations) and <b>click-to-call with Zoho Voice</b>, with webhook call logs and a 30-minute reconcile.</li>
+          <li>Took <b>50 tickets to production</b> (<b>139 commits, 58 merged MRs</b> in 11 repositories, Jul–Dec 2026) across the storefront, the admin panel, two API gateways and six backend services.</li>
         </ul>
       </div>
       <div class="item">
@@ -149,7 +149,7 @@
         <li><b>Backend:</b> Node.js, NestJS, Express, REST APIs, webhooks</li>
         <li><b>Frontend:</b> React, Next.js, Svelte 5, Tailwind CSS, PWA</li>
         <li><b>Databases:</b> MySQL, PostgreSQL, SQLite (D1), MongoDB</li>
-        <li><b>Platform:</b> Cloudflare Workers and Pages, KrakenD, Docker, Linux, Nginx, GitLab CI, GitHub Actions</li>
+        <li><b>Platform:</b> AWS (EventBridge, SQS, Lambda, ECS, CloudWatch), Cloudflare Workers and Pages, KrakenD, Docker, Linux, Nginx, GitLab CI, GitHub Actions</li>
         <li><b>Testing:</b> Playwright, Vitest, Jest, Postman, load testing</li>
       </ul>
     </section>

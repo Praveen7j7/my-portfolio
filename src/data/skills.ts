@@ -22,7 +22,8 @@ export const skillGroups: Group[] = [
       ] },
       { key: 'apis', ui: 'plugs-connected', label: 'REST APIs and webhooks', uses: [
         { where: 'Exotel', what: 'SMS, voice and OTP APIs integrated into client apps and CRMs, with webhook events.' },
-        { where: 'Dentalkart', what: 'Refund status driven by the payment gateway’s webhook.' },
+        { where: 'Dentalkart', what: 'Direct WhatsApp sending to the Meta Cloud API, with a signed status webhook and retries sorted by error code.' },
+        { where: 'Dentalkart', what: 'Refund status driven by Razorpay and Cashfree webhooks.' },
         { where: 'Dentalkart', what: 'Call logs from Zoho Voice webhooks, with a scheduled reconcile for any that are missed.' },
       ] },
       { key: 'sql', label: 'SQL and data modelling', icon: 'mysql', uses: [
@@ -74,11 +75,16 @@ export const skillGroups: Group[] = [
       ] },
       { key: 'krakend', ui: 'tree-structure', label: 'API gateways', icon: 'krakend', uses: [
         { where: 'Dentalkart', what: 'KrakenD routes and permissions for returns, order tracking and admin tools.' },
-        { where: 'Dentalkart', what: 'Service credentials added at the gateway, so none are sent from browser code.' },
+        { where: 'Dentalkart', what: '16+ service keys added at the gateway by rule, only on routes that require login, so none are sent from browser code.' },
       ] },
       { key: 'logs', ui: 'pulse', label: 'Logging and monitoring', uses: [
+        { where: 'Dentalkart', what: 'About 226 named log events traceable by order, return, refund and AWB, with retention raised from 1 to 90 days.' },
         { where: 'Dentalkart', what: 'One structured log line per request, with phone numbers, emails and free text masked.' },
         { where: 'Sadhana Record', what: 'A release gate that compares the build with live before shipping.' },
+      ] },
+      { key: 'aws', ui: 'cloud', label: 'AWS EventBridge, SQS, Lambda', uses: [
+        { where: 'Dentalkart', what: 'The event bus, queue and Lambda in front of the notification service; WhatsApp sending replaced behind them with no producer change.' },
+        { where: 'Dentalkart', what: 'ECS, SSM and CloudWatch: keys held server-side and incidents traced from logs.' },
       ] },
       { key: 'linux', label: 'Linux, Nginx, Docker', icon: 'docker', uses: [
         { where: 'Exotel', what: 'Linux and Nginx deployments and production support through go-live.' },
@@ -103,6 +109,7 @@ export const skillGroups: Group[] = [
       ] },
       { key: 'unit', label: 'Unit and integration tests', icon: 'vitest', uses: [
         { where: 'Sadhana Record', what: '30 server suites for access rules, ownership and scoring.' },
+        { where: 'Dentalkart', what: '76 unit tests for the WhatsApp sender: client, payloads, error sorting, retries, webhook and routing.' },
         { where: 'Voice-enabled e‑commerce', what: 'Jest, Mocha and Cypress, with GitHub Actions.' },
       ] },
       { key: 'perf', ui: 'gauge', label: 'Load and performance', uses: [
