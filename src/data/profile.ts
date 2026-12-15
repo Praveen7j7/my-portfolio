@@ -38,19 +38,19 @@ export type Job = {
 export const experience: Job[] = [
   {
     org: 'Dentalkart',
-    role: 'Software Engineer',
+    role: 'Full Stack Intern',
     when: 'Jun 2026 to now', // CONFIRM start month (Exotel ended May 2026)
     where: 'New Delhi',
     url: 'https://www.dentalkart.com',
     logo: 'dentalkart',
     summary: 'Dentalkart is an online store for dental products and equipment, used by dentists and clinics across India. Its platform is NestJS microservices behind KrakenD gateways, with an AWS event bus for notifications.',
     points: [
-      'Replaced the outside WhatsApp chain (LimeChat, then Karix, then Meta) for about 74,000 order updates a week with direct sending to the Meta Cloud API inside the notification service, behind the existing EventBridge, SQS and Lambda path, so no producer service changed.',
+      'Built direct sending to the Meta Cloud API inside the notification service to replace an outside WhatsApp vendor chain for about 74,000 order updates a week, behind the existing EventBridge, SQS and Lambda path, so no producer service has to change. Rollout is pending.',
       'Built it with a route per event for a gradual move, retries sorted by Meta error code (six steps within 12 hours), atomic claims so two servers never send the same message, a signed status webhook and 76 unit tests.',
-      'Audited the old vendor before replacing it: 122 automation flows, 2,766 templates, 30 WhatsApp accounts and the caller code in five services. Recovered the mapping of 97 events to 95 templates and recreated every template on our own Meta account.',
+      'Audited the old vendor setup and the caller code in five services, recovered the mapping of 97 events to 95 templates, and recreated every template on Dentalkart’s own Meta account.',
       'Automated return, replacement and repair orders end to end across seven services, from the website and admin panel to the order and cart services.',
       'Built fair auto-assignment of return requests, refunds that start the moment an agent approves them for prepaid and cash-on-delivery orders, live refund status from Razorpay and Cashfree webhooks, and a guard against duplicate refunds.',
-      'Removed 16+ service keys from the admin panel’s browser code: the KrakenD gateway now adds each key server-side, by rule, only on routes that require login. Closed a public endpoint that exposed customer contact details, and added a permission per logistics action.',
+      'Removed 16+ service keys from the admin panel’s browser code: the KrakenD gateway now adds each key server-side, by rule, only on routes that require login. Tightened access on public API routes, and added a permission per logistics action.',
       'Rebuilt return-service logging into about 226 structured events traceable by order, return, refund and AWB, raised retention from 1 to 90 days, and traced production incidents (failed photo uploads, missing notifications, stuck refunds) to root cause from CloudWatch.',
       'Built the logistics case screen: a shipment journey from order to delivery, a location check on failed delivery attempts, and the customer’s support conversations and contact count beside the case. Added click-to-call with Zoho Voice to returns and refunds.',
       'Fixed an admin page that never loaded with grouped queries and online indexes, and backfilled warranty months for 14,678 products in 51 minutes with every write verified.',

@@ -3,7 +3,7 @@ title: Return, replace and repair automation
 order: 2
 tagline: One customer journey delivered across seven services of a live e‑commerce platform, from the website to the order database.
 summary: Customers who return an item for replacement or repair now get their new or repaired item shipped automatically. The system creates the order, keeps it out of the customer's order list and shows it on the return page instead.
-role: Software engineer. Design review, backend changes in five services, gateway routes, website and admin screens.
+role: Full Stack Intern. Design review, backend changes in five services, gateway routes, website and admin screens.
 year: '2026'
 context: Dentalkart
 stack: [NestJS, TypeScript, MySQL, KrakenD, Next.js, React, Razorpay webhooks, GitLab CI]

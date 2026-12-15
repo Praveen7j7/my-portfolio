@@ -3,7 +3,7 @@ title: Logistics and support console
 order: 3
 tagline: One screen that shows where a shipment lost time, what the customer was told, and lets the agent call them.
 summary: Admin tools for the operations and support teams of a live e‑commerce platform. A shipment journey from order to delivery, a location check on failed deliveries, the customer's conversations beside the case, and calling built into returns and refunds.
-role: Software engineer. Admin screens, NestJS service changes, gateway routes, database migrations and logging.
+role: Full Stack Intern. Admin screens, NestJS service changes, gateway routes, database migrations and logging.
 year: '2026'
 context: Dentalkart
 stack: [React, NestJS, TypeScript, MySQL, KrakenD, Zoho Voice, Webhooks, WhatsApp, GitLab CI]

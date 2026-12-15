@@ -127,7 +127,7 @@ export const shipped: { area: string; items: string[] }[] = [
   {
     area: 'Notifications and WhatsApp',
     items: [
-      'Direct WhatsApp sending to the Meta Cloud API, replacing the outside vendor chain (case study; built, rollout next)',
+      'Direct WhatsApp sending to the Meta Cloud API, built to replace an outside vendor chain (case study; rollout pending)',
       'All 27 "where is my order" customer messages in one approved source: 25 WhatsApp templates and 2 chatbot flows',
       'Admin settings for which tracking updates go out by email, SMS and WhatsApp',
       'Failed-delivery email flow with a template per reason and a tracking link',
@@ -177,7 +177,7 @@ export const shipped: { area: string; items: string[] }[] = [
     area: 'Security, gateways and reliability',
     items: [
       'Every service key removed from the admin panel; the gateway adds them server-side (case study)',
-      'Customer details removed from a public shipments endpoint, and key-only routes for the support chatbot',
+      'Public routes tightened, and key-only routes for the support chatbot',
       'Logistics pages behind the admin gateway with a permission per page and per action',
       'Order-tracking calls from the admin panel moved to authenticated gateway routes',
       'Audit of storefront keys sent from the browser, and the gateway change prepared',

@@ -1,9 +1,9 @@
 ---
 title: Secrets at the gateway, logs that explain failures
 order: 4
-tagline: Service keys moved from browser code into the API gateway, a public endpoint closed to customer data, and logs rebuilt so a failed refund can be traced from the logs.
+tagline: Service keys moved from browser code into the API gateway, public routes tightened, and logs rebuilt so a failed refund can be traced from the logs.
 summary: Security and reliability work across the admin panel, two KrakenD gateways and the return, order-tracking, customer and notification services of a live e‑commerce platform. Also covers production incidents traced to root cause from CloudWatch, and a catalog-wide data backfill.
-role: Software engineer. Gateway rules and routes, service changes, frontend migration, logging, incident investigation and reports.
+role: Full Stack Intern. Gateway rules and routes, service changes, frontend migration, logging, incident investigation and reports.
 year: '2026'
 context: Dentalkart
 stack: [KrakenD, NestJS, TypeScript, React, AWS ECS, CloudWatch, SSM, Winston]
@@ -31,14 +31,14 @@ architecture:
 ## The problem
 
 - **Keys in the browser.** The admin panel carried service `x-api-key` values in its JavaScript bundle: a token map for ten services, five more constants, a per-gateway map, headers written inline in single screens, and a GraphQL key. Production and staging values sat side by side, and anyone who opened the developer tools could read them. Some calls skipped the gateway and went straight to service hosts.
-- **Customer details on a public endpoint.** A shipments endpoint that needed no login returned the customer's name, phone, email and full address to anyone who had an order id.
+- **Public routes returning more than they needed.** Some routes that needed no login returned more data than a public page should.
 - **Logs that disappeared.** In October about 48 refund rows were missing or stuck and had to be created by hand. Nobody could find the cause, because the return service kept its logs for one day and the refund job failed silently in the background.
 
 ## What I built
 
 - **Keys added at the gateway, by rule.** A rule file maps each gateway endpoint prefix, optionally limited to some methods, to the name of the environment variable that holds that service's key. The longest prefix wins, and a rule that names the method beats one that does not. A rule applies only to a route that already checks the login, so an open route can never receive a key. Values come from SSM through the ECS task, and the repositories hold only variable names.
 - **Every admin call through the gateway.** The admin panel now sends only its login token. Logistics pages moved to admin routes with a permission per page and one permission per action (reattempt delivery, reattempt pickup, start a return to origin, cancel pickup, mark delivered, escalate to the courier). A refused request shows one clear message instead of a broken screen.
-- **The leak closed.** The public shipments endpoints no longer return any customer field. Order, item and tracking data are unchanged, and unit tests check the stripping. The support chatbot got its own key-only routes, so it no longer needed the public ones.
+- **Public routes tightened.** Public routes now return only what the tracking page needs, with unit tests to keep it that way. The support chatbot got its own key-only routes.
 - **The storefront next.** A check of 747 storefront requests found four services whose keys were sent from the browser. I prepared the same gateway change for ten storefront routes.
 - **Structured logs.** Every log line in the return service is now one JSON object. Each HTTP or GraphQL request writes one completion event, including requests refused by a guard. Failed outbound calls and failed payment-gateway calls get their own events. About 226 named events cover refunds, returns, returns to origin, payouts and scheduled jobs, and about 250 old console statements were removed or converted. No personal data is logged, and no business behaviour changed.
 - **Retention and alerts.** Return-service logs are kept for 90 days instead of 1, the order-tracking services for 30, and refund failures raise an alert instead of failing silently.

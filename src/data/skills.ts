@@ -83,7 +83,7 @@ export const skillGroups: Group[] = [
         { where: 'Sadhana Record', what: 'A release gate that compares the build with live before shipping.' },
       ] },
       { key: 'aws', ui: 'cloud', label: 'AWS EventBridge, SQS, Lambda', uses: [
-        { where: 'Dentalkart', what: 'The event bus, queue and Lambda in front of the notification service; WhatsApp sending replaced behind them with no producer change.' },
+        { where: 'Dentalkart', what: 'The event bus, queue and Lambda in front of the notification service; direct WhatsApp sending built behind them with no producer change (rollout pending).' },
         { where: 'Dentalkart', what: 'ECS, SSM and CloudWatch: keys held server-side and incidents traced from logs.' },
       ] },
       { key: 'linux', label: 'Linux, Nginx, Docker', icon: 'docker', uses: [
